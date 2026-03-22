@@ -14,3 +14,9 @@ body {
   background-color: var(--color-background);
   color: var(--color-foreground);
 }
+
+@media (min-width: 768px) {
+  *, *::before, *::after {
+    cursor: none !important;
+  }
+}

@@ -1,14 +1,16 @@
-import React, { useEffect, useState } from "react";
+import React, { useLayoutEffect, useState } from "react";
 import { useParams, Link, useLocation, useSearchParams } from "react-router";
-import { ArrowLeft, Calendar, Tag, Wrench, ChevronRight, X, ZoomIn } from "lucide-react";
+import { ArrowLeft, Calendar, Tag, Wrench, ChevronRight, X, ZoomIn, Users } from "lucide-react";
 import { portfolioData } from "../data/portfolio";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { useLanguage } from "../context/LanguageContext";
 
 export function ProjectDetail() {
   const { id } = useParams();
   const location = useLocation();
   const [searchParams] = useSearchParams();
-  const project = portfolioData.find((p) => p.id === Number(id));
+  const { t, currentPortfolio, language } = useLanguage();
+  const project = currentPortfolio.find((p) => p.id === Number(id));
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
 
   // Check URL search params first (most robust), then fallback to location.state
@@ -16,20 +18,61 @@ export function ProjectDetail() {
   const fromExperienceState = location.state && (location.state as { from?: string }).from === 'experience';
   const isFromExperience = fromExperienceParam || fromExperienceState;
   
-  const backLink = isFromExperience ? '/#experience' : '/#portfolio';
-  const backText = isFromExperience ? '返回經歷' : '返回作品集';
+  const expId = searchParams.get('expId');
+  const expTab = searchParams.get('tab');
+  
+  let backLink = `/#portfolio-item-${id}`;
+  let backText = t('project.back_portfolio');
+  
+  if (isFromExperience) {
+    if (expId && expTab) {
+      backLink = `/?scrollToExp=${expId}&tab=${expTab}#experience`;
+    } else {
+      backLink = '/#experience';
+    }
+    backText = t('project.back_exp');
+  }
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, [id]);
 
   if (!project) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center text-white">
-        <h1 className="text-4xl font-bold mb-6">專案不存在</h1>
+        <h1 className="text-4xl font-bold mb-6">{t('project.not_found')}</h1>
         <Link to="/" className="text-green-500 hover:text-green-400 flex items-center gap-2">
-          <ArrowLeft size={20} /> 返回首頁
+          <ArrowLeft size={20} /> {t('project.back_home')}
         </Link>
+      </div>
+    );
+  }
+
+  // Check lock status
+  const isLocked = (() => {
+    if ((project as any).availableDate) {
+      const availableDate = new Date((project as any).availableDate);
+      const today = new Date();
+      return today < availableDate;
+    }
+    return false;
+  })();
+
+  if (isLocked) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center text-white bg-[#121212] px-6">
+        <div className="max-w-md w-full bg-[#1a1a1a] border border-white/10 rounded-2xl p-8 text-center shadow-2xl">
+          <div className="w-16 h-16 bg-yellow-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinelinejoin="round" className="text-yellow-500"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          </div>
+          <h1 className="text-2xl font-bold text-white mb-4">{t('project.locked_title')}</h1>
+          <p className="text-gray-300 leading-relaxed mb-8">
+            {t('project.locked_desc').replace('{date}', (project as any).availableDate)}
+          </p>
+          <Link to={backLink} className="block w-full py-3 bg-green-500 hover:bg-green-400 text-black font-bold rounded-xl transition-colors">
+            {t('project.locked_ok')} - {backText}
+          </Link>
+        </div>
       </div>
     );
   }
@@ -70,8 +113,8 @@ export function ProjectDetail() {
         <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/60 to-[#121212]/20"></div>
         
         <div className="absolute bottom-0 left-0 w-full p-6 md:p-12 z-10 container mx-auto">
-          <Link to={backLink} className="inline-flex items-center gap-2 text-gray-400 hover:text-green-500 transition-colors mb-6 font-medium bg-black/40 px-4 py-2 rounded-full backdrop-blur-md border border-white/10">
-            <ArrowLeft size={18} /> {backText}
+          <Link to={backLink} className="inline-flex items-center gap-2 text-gray-400 hover:text-green-500 transition-colors mb-6 font-medium bg-black/40 px-4 py-2 rounded-full backdrop-blur-md border border-white/10 group">
+            <ArrowLeft size={18} className="transform group-hover:-translate-x-1 transition-transform" /> {backText}
           </Link>
           <h1 className="font-bold text-white mb-4 leading-tight whitespace-pre-line text-[48px]">{project.title}</h1>
           <p className="text-xl md:text-2xl text-green-400 font-light tracking-wide">{project.brief}</p>
@@ -84,45 +127,32 @@ export function ProjectDetail() {
             {/* Overview */}
             <section>
               <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 flex items-center gap-3">
-                <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> 專案概述
+                <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> {t("project.overview")}
               </h2>
               <p className="text-gray-300 text-lg leading-relaxed font-light whitespace-pre-wrap">
-                {project.id === 1 
-                  ? project.description
-                      .replace(/與「.*?來科技感」/g, '與「未來科技感」')
-                      .replace(/僅提供單.*?電.*?能/g, '僅提供單一充電功能')
-                  : project.description}
+                {project.description}
               </p>
             </section>
 
             {/* Design Concept & Aesthetics */}
             <section>
               <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 flex items-center gap-3">
-                <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> 設計美學與概念
+                <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> {t("project.concept")}
               </h2>
               <p className="text-gray-300 text-lg leading-relaxed font-light italic whitespace-pre-wrap">
-                {project.id === 1 
-                  ? project.designConcept
-                      .replace(/與「.*?來科技感」/g, '與「未來科技感」')
-                      .replace(/僅提供單.*?電.*?能/g, '僅提供單一充電功能')
-                  : project.designConcept}
+                {project.designConcept}
               </p>
             </section>
-
-
-
-            {/* Photo Gallery */}
-            
 
             {/* Challenge & Solution */}
             <section>
               <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 flex items-center gap-3">
-                <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> 實踐與突破
+                <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> {t("project.challenge")}
               </h2>
               <div className="grid md:grid-cols-2 gap-8">
                 <div className="p-8 rounded-3xl border border-red-500/30 shadow-lg bg-[#ce74741a]">
                   <h3 className="text-xl font-bold text-red-400 mb-4 flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full bg-red-400 shadow-[0_0_10px_rgba(248,113,113,0.8)]"></div> 挑戰 Challenge
+                    <div className="w-2 h-2 rounded-full bg-red-400 shadow-[0_0_10px_rgba(248,113,113,0.8)]"></div> {t("project.challenge_title")}
                   </h3>
                   <p className="text-gray-300 leading-relaxed font-light whitespace-pre-wrap">
                     {project.challenge}
@@ -130,7 +160,7 @@ export function ProjectDetail() {
                 </div>
                 <div className="bg-green-950/20 p-8 rounded-3xl border border-green-500/30 shadow-[0_0_30px_rgba(34,197,94,0.05)]">
                   <h3 className="text-xl font-bold text-green-400 mb-4 flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full bg-green-400 shadow-[0_0_10px_rgba(74,222,128,0.8)]"></div> 突破 Breakthrough
+                    <div className="w-2 h-2 rounded-full bg-green-400 shadow-[0_0_10px_rgba(74,222,128,0.8)]"></div> {t("project.solution_title")}
                   </h3>
                   <p className="text-gray-300 leading-relaxed font-light whitespace-pre-wrap">
                     {project.solution}
@@ -143,7 +173,7 @@ export function ProjectDetail() {
             {project.gallery && project.gallery.length > 0 && (
               <section>
                 <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 flex items-center gap-3">
-                  <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> 作品展示
+                  <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> {t("project.gallery")}
                 </h2>
                 <div className="grid grid-cols-2 gap-4 md:gap-6">
                   {project.gallery.map((img, idx) => (
@@ -212,7 +242,7 @@ export function ProjectDetail() {
             {/* Process Timeline */}
             <section>
               <h2 className="text-2xl md:text-3xl font-bold text-white mb-10 flex items-center gap-3">
-                <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> 設計歷程
+                <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> {t("project.process")}
               </h2>
               <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-green-500 before:via-green-500/20 before:to-transparent">
                 {project.process.map((step, index) => (
@@ -240,28 +270,11 @@ export function ProjectDetail() {
               </div>
             </section>
 
-            {/* PDF Embed Section */}
-            {(project as any).pdfEmbed && (
-              <section className="mt-8 mb-24">
-                <h2 className="text-2xl md:text-3xl font-bold text-white mb-8 flex items-center gap-3">
-                  <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> {project.id === 8 ? "影像與歷史的對話——《流麻溝十五號》電影特映活動設計歷程" : "相關歷程文件"}
-                </h2>
-                <div className="w-full aspect-[4/3] md:aspect-video rounded-3xl overflow-hidden border border-white/5 shadow-xl bg-[#1a1a1a]">
-                  <iframe 
-                    src={(project as any).pdfEmbed.replace('/view?usp=sharing', '/preview')} 
-                    className="w-full h-full border-0"
-                    allow="autoplay"
-                    title={`${project.title} PDF Document`}
-                  />
-                </div>
-              </section>
-            )}
-
             {/* Project Reflection */}
             {(project as any).reflection && (
-              <section>
+              <section className="mb-24">
                 <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 flex items-center gap-3">
-                  <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> 設計心得與反思
+                  <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> {t("project.reflection")}
                 </h2>
                 <div className="bg-[#1a1a1a] p-8 md:p-10 rounded-3xl border border-white/5 shadow-xl relative overflow-hidden group">
                   {/* Decorative Elements */}
@@ -278,74 +291,99 @@ export function ProjectDetail() {
               </section>
             )}
 
-            {/* Exhibition Poster / Mockup */}
-            <section>
-              <h2 className="text-2xl md:text-3xl font-bold text-white mb-8 flex items-center gap-3">
-                <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> {project.id === 7 ? "展板與成果海報 - 嘉義老戲院翻頁小書" : "展版與成果海報"}
-              </h2>
-              <div className={`grid ${project.id === 8 ? "grid-cols-2" : "grid-cols-1"} gap-8`}>
-                {(Array.isArray(project.posterUrl) ? project.posterUrl : [project.posterUrl]).map((url, idx) => {
-                  const isEmbed = url.toLowerCase().endsWith('.pdf') || url.includes('drive.google.com/file/d/') || url.includes('online.visual-paradigm.com');
-                  
-                  if (isEmbed) {
-                    // Google Drive viewer needs a specific format for embedding
-                    let embedUrl = url;
-                    if (url.includes('drive.google.com/file/d/')) {
-                      const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
-                      if (match && match[1]) {
-                        embedUrl = `https://drive.google.com/file/d/${match[1]}/preview`;
-                      }
-                    } else if (url.includes('online.visual-paradigm.com')) {
-                      embedUrl = url;
-                    } else {
-                      embedUrl = `${url}#view=FitH`;
-                    }
+            {/* Custom PDF for Project 5 */}
+            {project.id === 5 && (
+              <section className="mb-24">
+                <h2 className="text-2xl md:text-3xl font-bold text-white mb-8 flex items-center gap-3">
+                  <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> {language === 'en' ? "New Life in Fertile Soil - Biodegradable Shell Proposal" : "沃土新生-可分解外殼企畫書"}
+                </h2>
+                <div className="w-full aspect-[4/3] md:aspect-video rounded-3xl overflow-hidden border border-white/5 shadow-xl bg-[#1a1a1a]">
+                  <iframe 
+                    src="https://drive.google.com/file/d/1kE3FwcnZU6JpuMK159-msuXQpOuCyu8q/preview" 
+                    className="w-full h-full border-0"
+                    allow="autoplay"
+                    title="沃土新生-可分解外殼企畫書"
+                  />
+                </div>
+              </section>
+            )}
 
-                    return (
-                      <div key={idx} className="w-full h-[70vh] min-h-[500px] max-h-[800px] rounded-3xl overflow-hidden bg-[#1a1a1a] border border-white/10 shadow-2xl relative">
-                        <iframe 
-                          src={embedUrl} 
-                          title={`${project.title} Exhibition Poster ${idx + 1}`}
-                          className="absolute inset-0 w-full h-full border-0"
-                          allowFullScreen
-                        />
-                      </div>
-                    );
-                  }
-                  
-                  return (
-                    <div 
-                      key={idx}
-                      className={`w-full ${project.id === 4 ? "aspect-[1.414/1]" : "aspect-[1/1.414]"} rounded-3xl overflow-hidden bg-[#1a1a1a] border border-white/10 cursor-zoom-in group relative shadow-2xl`}
-                      onClick={() => setLightboxImg(url)}
-                    >
-                      <ImageWithFallback 
-                        src={url} 
-                        alt={`${project.title} Exhibition Poster ${idx + 1}`}
-                        className="w-full h-full object-cover scale-[1.01] transition-transform duration-1000 group-hover:scale-105"
+            {/* Poster Section */}
+            {(project as any).posterUrl && (
+              <section className="mb-24">
+                <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 flex items-center gap-3">
+                  <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> {t("project.poster")}
+                </h2>
+                <div>
+                  {Array.isArray((project as any).posterUrl) ? (
+                    <div className="grid grid-cols-1 gap-8">
+                      {(project as any).posterUrl.map((url: string, index: number) => (
+                        <div key={index} className="rounded-2xl overflow-hidden shadow-lg border border-white/5 group relative cursor-pointer" onClick={() => setLightboxImg(url)}>
+                          <ImageWithFallback
+                            src={url}
+                            alt={`${project.title} Poster ${index + 1}`}
+                            className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                          />
+                          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                            <ZoomIn size={32} className="text-white drop-shadow-lg" />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : typeof (project as any).posterUrl === 'string' && ((project as any).posterUrl.includes('drive.google.com') || (project as any).posterUrl.includes('visual-paradigm.com')) ? (
+                    <div className="w-full aspect-[4/3] md:aspect-[3/4] max-h-[800px] rounded-2xl overflow-hidden border border-white/5">
+                      <iframe 
+                        src={(project as any).posterUrl.replace('/view?usp=sharing', '/preview').replace('/view?usp=drive_link', '/preview')} 
+                        className="w-full h-full border-0"
+                        allow="autoplay"
+                        title={`${project.title} Poster`}
                       />
-                      {/* Hover overlay indicator for zoom */}
-                      <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md p-3 rounded-full text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-white/20">
-                        <ZoomIn size={24} />
+                    </div>
+                  ) : (
+                    <div className="rounded-2xl overflow-hidden shadow-lg border border-white/5 group relative cursor-pointer" onClick={() => setLightboxImg((project as any).posterUrl as string)}>
+                      <ImageWithFallback
+                        src={(project as any).posterUrl}
+                        alt={`${project.title} Poster`}
+                        className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                        <ZoomIn size={32} className="text-white drop-shadow-lg" />
                       </div>
                     </div>
-                  );
-                })}
-              </div>
-            </section>
+                  )}
+                </div>
+              </section>
+            )}
+
+            {/* PDF Embed Section */}
+            {(project as any).pdfEmbed && (
+              <section className="mt-8 mb-24">
+                <h2 className="text-2xl md:text-3xl font-bold text-white mb-8 flex items-center gap-3">
+                  <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> {project.id === 8 ? (language === 'en' ? "Dialogue between Image and History - Design Process of 'Untold Herstory' Special Screening Event" : "影像與歷史的對話——《流麻溝十五號》電影特映活動設計歷程") : t("project.doc")}
+                </h2>
+                <div className="w-full aspect-[4/3] md:aspect-video rounded-3xl overflow-hidden border border-white/5 shadow-xl bg-[#1a1a1a]">
+                  <iframe 
+                    src={(project as any).pdfEmbed.replace('/view?usp=sharing', '/preview')} 
+                    className="w-full h-full border-0"
+                    allow="autoplay"
+                    title={`${project.title} PDF Document`}
+                  />
+                </div>
+              </section>
+            )}
 
             {/* Project Info */}
             <section>
               <div className="bg-[#1a1a1a] p-8 md:p-12 rounded-3xl border border-white/5 shadow-xl">
                 <h3 className="text-2xl font-bold text-white mb-8 border-b border-white/10 pb-6 flex items-center gap-3">
-                  <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> 專案資訊
+                  <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> {t("project.info")}
                 </h3>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
                   <div>
                     <div className="flex items-center gap-3 text-gray-400 mb-3">
                       <Tag size={20} className="text-green-500" />
-                      <span className="font-medium text-sm uppercase tracking-widest">領域 Category</span>
+                      <span className="font-medium text-sm uppercase tracking-widest">{t("project.category")}</span>
                     </div>
                     <p className="text-xl text-white font-medium pl-8 md:pl-0">{project.category}</p>
                   </div>
@@ -353,7 +391,7 @@ export function ProjectDetail() {
                   <div>
                     <div className="flex items-center gap-3 text-gray-400 mb-3">
                       <Calendar size={20} className="text-green-500" />
-                      <span className="font-medium text-sm uppercase tracking-widest">完成時間 Date</span>
+                      <span className="font-medium text-sm uppercase tracking-widest">{t("project.date")}</span>
                     </div>
                     <p className="text-xl text-white font-medium pl-8 md:pl-0">{project.date}</p>
                   </div>
@@ -361,23 +399,27 @@ export function ProjectDetail() {
                   <div>
                     <div className="flex items-center gap-3 text-gray-400 mb-3">
                       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-green-500"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                      <span className="font-medium text-sm uppercase tracking-widest">設計團隊 Team</span>
+                      <span className="font-medium text-sm uppercase tracking-widest">{t("project.team")}</span>
                     </div>
                     <div className="flex flex-col gap-4 pl-8 md:pl-0">
                       {!(project as any).team ? (
                         <>
-                          <p className="text-xl text-white font-medium leading-relaxed">個人獨立專案</p>
+                          <p className="text-xl text-white font-medium leading-relaxed">{t("project.independent")}</p>
                         </>
                       ) : typeof (project as any).team === 'string' ? (
                         <p className="text-xl text-white font-medium">{(project as any).team}</p>
                       ) : (
                         <>
-                          <p className="text-xl text-white font-medium leading-relaxed">團隊合作專案</p>
-                          {(project as any).team.members && (
-                            <p className="text-[15px] text-white font-medium leading-relaxed">團隊人員：{(project as any).team.members.replace(/\s*\/\s*/g, ' / ')} 同學</p>
+                          {(!(project as any).team.members || (project as any).team.members === '個人獨立專案' || (project as any).team.members === 'Independent Project') ? (
+                            <p className="text-xl text-white font-medium leading-relaxed">{t("project.independent")}</p>
+                          ) : (
+                            <>
+                              <p className="text-xl text-white font-medium leading-relaxed">{t("project.team_project")}</p>
+                              <p className="text-[15px] text-white font-medium leading-relaxed">{language === 'en' ? 'Members: ' : '團隊人員：'}{(project as any).team.members.replace(/\s*\/\s*/g, ' / ')}</p>
+                            </>
                           )}
                           {(project as any).team.advisors && (
-                            <p className="text-[15px] text-white font-medium leading-relaxed mt-2">指導老師：{(project as any).team.advisors.replace(/\s*\/\s*/g, ' / ')} 老師</p>
+                            <p className="text-[15px] text-white font-medium leading-relaxed mt-2">{language === 'en' ? 'Advisors: ' : '指導老師：'}{(project as any).team.advisors.replace(/\s*\/\s*/g, ' / ')}</p>
                           )}
                         </>
                       )}
@@ -387,7 +429,7 @@ export function ProjectDetail() {
                   <div>
                     <div className="flex items-center gap-3 text-gray-400 mb-3">
                       <Wrench size={20} className="text-green-500" />
-                      <span className="font-medium text-sm uppercase tracking-widest">使用工具 Tools</span>
+                      <span className="font-medium text-sm uppercase tracking-widest">{t("project.tools")}</span>
                     </div>
                     <div className="flex flex-wrap gap-2 pl-8 md:pl-0">
                       {project.tools.map((tool, i) => (
@@ -400,9 +442,9 @@ export function ProjectDetail() {
                 </div>
 
                 <div className="border-t border-white/10 pt-8 flex justify-center">
-                  <Link to="/#portfolio" className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-green-500/10 text-green-500 border border-green-500/30 rounded-xl hover:bg-green-500 hover:text-black hover:shadow-[0_0_20px_rgba(34,197,94,0.4)] transition-all font-bold group w-full md:w-auto min-w-[200px]">
-                    <span>查看其他作品</span>
-                    <ChevronRight size={20} className="transform group-hover:translate-x-1 transition-transform" />
+                  <Link to={backLink} className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-green-500/10 text-green-500 border border-green-500/30 rounded-xl hover:bg-green-500 hover:text-black hover:shadow-[0_0_20px_rgba(34,197,94,0.4)] transition-all font-bold group w-full md:w-auto min-w-[200px]">
+                    <ArrowLeft size={20} className="transform group-hover:-translate-x-1 transition-transform" />
+                    <span>{backText}</span>
                   </Link>
                 </div>
               </div>

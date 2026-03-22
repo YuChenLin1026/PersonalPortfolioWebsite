@@ -1,16 +1,47 @@
-import React, { useState } from "react";
-import { Link } from "react-router";
+import React, { useState, useLayoutEffect, useRef } from "react";
+import { Link, useSearchParams } from "react-router";
 import { ChevronDown, ChevronUp, Award, X, ArrowRight, ZoomIn, Eye } from "lucide-react";
-import { competitionData, projectData, ExperienceType } from "../data/portfolio";
+import { ExperienceType } from "../data/portfolio";
+import { useLanguage } from "../context/LanguageContext";
+import { motion, AnimatePresence } from "motion/react";
 
 export function Experience() {
-  const [expandedId, setExpandedId] = useState<number | null>(1);
-  const [activeTab, setActiveTab] = useState<"competition" | "project">("competition");
+  const { t, currentCompetition, currentProject } = useLanguage();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialTab = (searchParams.get('tab') === 'project' ? 'project' : 'competition');
+  const [expandedIds, setExpandedIds] = useState<number[]>(() => {
+    const expId = searchParams.get('scrollToExp');
+    return expId ? [parseInt(expId, 10)] : [];
+  });
+  const [activeTab, setActiveTab] = useState<"competition" | "project">(initialTab);
   const [selectedCertificate, setSelectedCertificate] = useState<string | null>(null);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const experienceRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
+
+  useLayoutEffect(() => {
+    const expId = searchParams.get('scrollToExp');
+    
+    if (expId) {
+      const id = parseInt(expId, 10);
+      
+      const element = experienceRefs.current[id];
+      if (element) {
+        const headerOffset = 100; // Account for fixed header if any
+        const elementPosition = element.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.scrollY - headerOffset;
+        
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: "smooth"
+        });
+      }
+    }
+  }, [searchParams]);
 
   const toggleExpand = (id: number) => {
-    setExpandedId(expandedId === id ? null : id);
+    setExpandedIds((prev) => 
+      prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]
+    );
   };
 
   const renderTimeline = (data: ExperienceType[]) => {
@@ -26,18 +57,147 @@ export function Experience() {
       return parseDate(b.year) - parseDate(a.year);
     });
 
+    const renderImages = (item: ExperienceType, isFloating: boolean) => {
+      if (!item.image && !item.extraImages) return null;
+      
+      return (
+        <div className={`w-full md:w-48 lg:w-56 flex flex-col gap-4 ${isFloating ? 'mb-6 md:mb-2 md:ml-6 lg:ml-8 md:float-right clear-right' : 'shrink-0 md:ml-6 lg:ml-10'}`}>
+          {item.image && (
+            <div className="rounded-xl overflow-hidden border border-white/10 shadow-lg bg-[#111111]">
+              {activeTab === "competition" && (item.projectId || item.link) ? (
+                <Link 
+                  to={item.projectId ? `/project/${item.projectId}?from=experience&expId=${item.id}&tab=${activeTab}` : item.link!}
+                  state={{ from: 'experience' }}
+                  target={!item.projectId && item.link?.startsWith('http') ? "_blank" : "_self"}
+                  rel={!item.projectId && item.link?.startsWith('http') ? "noopener noreferrer" : ""}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative group block cursor-pointer overflow-hidden rounded-lg"
+                >
+                  <img 
+                    src={item.image} 
+                    alt={item.title} 
+                    className="w-full h-auto object-cover object-center group-hover:scale-105 transition-transform duration-500" 
+                  />
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <div className="bg-black/60 px-4 py-2 rounded-full text-white transform scale-50 group-hover:scale-100 transition-transform duration-300 flex items-center gap-2 shadow-lg backdrop-blur-sm">
+                      <Eye size={18} />
+                      <span className="text-sm font-medium">查看詳情</span>
+                    </div>
+                  </div>
+                </Link>
+              ) : (
+                <div 
+                  className="relative group cursor-pointer overflow-hidden rounded-lg"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedImage(item.image!);
+                  }}
+                >
+                  <img 
+                    src={item.image} 
+                    alt={item.title} 
+                    className="w-full h-auto object-cover object-center group-hover:scale-105 transition-transform duration-500" 
+                  />
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
+                    <div className="bg-black/60 p-3 rounded-full text-white transform scale-50 group-hover:scale-100 transition-transform duration-300 shadow-lg backdrop-blur-sm">
+                      <ZoomIn size={24} />
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+          {item.extraImages?.map((img, index) => {
+            const currentProjectId = item.extraProjectIds?.[index] || item.projectId;
+            const currentLink = item.extraLinks?.[index] || item.link;
+
+            return (
+              <div key={index} className="rounded-xl overflow-hidden border border-white/10 shadow-lg bg-[#111111]">
+                {activeTab === "competition" && (currentProjectId || currentLink) ? (
+                  <Link 
+                    to={currentProjectId ? `/project/${currentProjectId}?from=experience&expId=${item.id}&tab=${activeTab}` : currentLink!}
+                    state={{ from: 'experience' }}
+                    target={!currentProjectId && currentLink?.startsWith('http') ? "_blank" : "_self"}
+                    rel={!currentProjectId && currentLink?.startsWith('http') ? "noopener noreferrer" : ""}
+                    onClick={(e) => e.stopPropagation()}
+                    className="relative group block cursor-pointer overflow-hidden rounded-lg"
+                  >
+                    <img 
+                      src={img} 
+                      alt={`${item.title} 相關圖片 ${index + 1}`} 
+                      className="w-full h-auto object-cover object-center group-hover:scale-105 transition-transform duration-500" 
+                    />
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                      <div className="bg-black/60 px-4 py-2 rounded-full text-white transform scale-50 group-hover:scale-100 transition-transform duration-300 flex items-center gap-2 shadow-lg backdrop-blur-sm">
+                        <Eye size={18} />
+                        <span className="text-sm font-medium">{t("exp.view_details")}</span>
+                      </div>
+                    </div>
+                  </Link>
+                ) : (
+                  <div 
+                    className="relative group cursor-pointer overflow-hidden rounded-lg"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedImage(img);
+                    }}
+                  >
+                    <img 
+                      src={img} 
+                      alt={`${item.title} 相關圖片 ${index + 1}`} 
+                      className="w-full h-auto object-cover object-center group-hover:scale-105 transition-transform duration-500" 
+                    />
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
+                      <div className="bg-black/60 p-3 rounded-full text-white transform scale-50 group-hover:scale-100 transition-transform duration-300 shadow-lg backdrop-blur-sm">
+                        <ZoomIn size={24} />
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      );
+    };
+
     return (
     <div className="relative border-l-2 border-green-500/30 ml-4 md:ml-12">
-      {sortedData.map((item) => (
-        <div key={item.id} className="mb-12 relative pl-8 md:pl-16">
+      {sortedData.map((item, index) => (
+        <motion.div 
+          key={item.id} 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.6, delay: index * 0.1, ease: "easeOut" }}
+          className="mb-12 relative pl-8 md:pl-16"
+          ref={el => {
+            if (el) experienceRefs.current[item.id] = el;
+          }}
+        >
           <div className="absolute w-6 h-6 bg-green-500 rounded-full flex items-center justify-center -left-[13px] top-6 shadow-[0_0_15px_rgba(34,197,94,0.6)] border-4 border-[#0a0a0a] z-10"></div>
           <div
-            className={`bg-[#121212] border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:border-green-500/50 cursor-pointer ${
-              expandedId === item.id ? "shadow-[0_8px_30px_rgba(34,197,94,0.1)]" : "hover:bg-[#1a1a1a]"
+            className={`group/card relative bg-[#121212] border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:border-green-500/50 cursor-pointer ${
+              expandedIds.includes(item.id) ? "shadow-[0_8px_30px_rgba(34,197,94,0.1)]" : "hover:bg-[#1a1a1a]"
             }`}
             onClick={() => toggleExpand(item.id)}
+            onMouseMove={(e) => {
+              const rect = e.currentTarget.getBoundingClientRect();
+              const x = e.clientX - rect.left;
+              const y = e.clientY - rect.top;
+              e.currentTarget.style.setProperty("--mouse-x", `${x}px`);
+              e.currentTarget.style.setProperty("--mouse-y", `${y}px`);
+            }}
           >
-            <div className="p-6 md:p-8 flex justify-between items-center">
+            {/* Hover Glow Effect */}
+            <div 
+              className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition duration-300 md:group-hover/card:opacity-100 z-0 hidden md:block"
+              style={{
+                background: `radial-gradient(600px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(34, 197, 94, 0.08), transparent 40%)`
+              }}
+            />
+            
+            <div className="relative z-10 p-6 md:p-8 flex justify-between items-center bg-[#121212]/50">
               <div>
                 <span className="inline-block px-3 py-1 bg-white/5 text-green-400 text-sm font-bold rounded-full mb-3 tracking-wider">
                   {item.year}
@@ -46,19 +206,21 @@ export function Experience() {
                 <p className="text-gray-400 text-base">{item.subtitle}</p>
               </div>
               <div className="text-green-500 bg-green-500/10 p-2 rounded-full">
-                {expandedId === item.id ? <ChevronUp size={24} /> : <ChevronDown size={24} />}
+                {expandedIds.includes(item.id) ? <ChevronUp size={24} /> : <ChevronDown size={24} />}
               </div>
             </div>
             <div
               className={`grid transition-all duration-500 ease-in-out ${
-                expandedId === item.id ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                expandedIds.includes(item.id) ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
               }`}
             >
               <div className="overflow-hidden min-h-0">
                 <div className="px-6 md:px-8 pb-8 pt-0">
                   <div className="w-full h-px bg-white/10 mb-6"></div>
-                  <div className="flex flex-col md:flex-row gap-6 items-start">
-                    <div className="flex-1 space-y-4">
+                  <div className={activeTab === "competition" ? "block" : "flex flex-col md:flex-row gap-6 items-start"}>
+                    {activeTab === "competition" && renderImages(item, true)}
+                    
+                    <div className={activeTab === "competition" ? "space-y-4" : "flex-1 space-y-4"}>
                       <p className="text-gray-300 leading-relaxed text-lg whitespace-pre-line">{item.description}</p>
                       <div className="flex flex-wrap items-center gap-3 pt-2">
                         {item.certificate && (
@@ -70,7 +232,7 @@ export function Experience() {
                             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-green-500/10 text-green-400 border border-green-500/30 hover:bg-green-500/20 hover:border-green-500/50 transition-all duration-300 text-sm font-medium"
                           >
                             <Award size={18} />
-                            {item.certificateText || "查看獎狀"}
+                            {item.certificateText || t("exp.view_cert")}
                           </button>
                         )}
                         {item.certificates && item.certificates.map((cert, idx) => (
@@ -83,12 +245,12 @@ export function Experience() {
                             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-green-500/10 text-green-400 border border-green-500/30 hover:bg-green-500/20 hover:border-green-500/50 transition-all duration-300 text-sm font-medium"
                           >
                             <Award size={18} />
-                            {item.certificateText ? `${item.certificateText} ${idx + 1}` : `查看獎狀 ${idx + 1}`}
+                            {item.certificateText ? `${item.certificateText} ${idx + 1}` : `${t("exp.view_cert")} ${idx + 1}`}
                           </button>
                         ))}
                         {activeTab === "project" && (item.projectId || item.link) && (
                           <Link 
-                            to={item.projectId ? `/project/${item.projectId}?from=experience` : item.link!}
+                            to={item.projectId ? `/project/${item.projectId}?from=experience&expId=${item.id}&tab=${activeTab}` : item.link!}
                             state={{ from: 'experience' }}
                             target={!item.projectId && item.link?.startsWith('http') ? "_blank" : "_self"}
                             rel={!item.projectId && item.link?.startsWith('http') ? "noopener noreferrer" : ""}
@@ -96,116 +258,20 @@ export function Experience() {
                             className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-green-500/10 text-green-400 border border-green-500/30 hover:bg-green-500/20 hover:border-green-500/50 transition-all duration-300 text-sm font-medium"
                           >
                             {item.projectId ? <Eye size={18} /> : <ArrowRight size={18} />}
-                            查看詳情
+                            {t("exp.view_details")}
                           </Link>
                         )}
                       </div>
                     </div>
-                  {(item.image || item.extraImages) && (
-                    <div className="w-full md:w-48 lg:w-56 shrink-0 flex flex-col gap-4 md:ml-6 lg:ml-10">
-                      {item.image && (
-                        <div className="rounded-xl overflow-hidden border border-white/10 shadow-lg bg-[#111111]">
-                          {activeTab === "competition" && (item.projectId || item.link) ? (
-                            <Link 
-                              to={item.projectId ? `/project/${item.projectId}?from=experience` : item.link!}
-                              state={{ from: 'experience' }}
-                              target={!item.projectId && item.link?.startsWith('http') ? "_blank" : "_self"}
-                              rel={!item.projectId && item.link?.startsWith('http') ? "noopener noreferrer" : ""}
-                              onClick={(e) => e.stopPropagation()}
-                              className="relative group block cursor-pointer overflow-hidden rounded-lg"
-                            >
-                              <img 
-                                src={item.image} 
-                                alt={item.title} 
-                                className="w-full h-auto object-cover object-center group-hover:scale-105 transition-transform duration-500" 
-                              />
-                              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                <div className="bg-black/60 px-4 py-2 rounded-full text-white transform scale-50 group-hover:scale-100 transition-transform duration-300 flex items-center gap-2 shadow-lg backdrop-blur-sm">
-                                  <Eye size={18} />
-                                  <span className="text-sm font-medium">查看詳情</span>
-                                </div>
-                              </div>
-                            </Link>
-                          ) : (
-                            <div 
-                              className="relative group cursor-pointer overflow-hidden rounded-lg"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setSelectedImage(item.image!);
-                              }}
-                            >
-                              <img 
-                                src={item.image} 
-                                alt={item.title} 
-                                className="w-full h-auto object-cover object-center group-hover:scale-105 transition-transform duration-500" 
-                              />
-                              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
-                                <div className="bg-black/60 p-3 rounded-full text-white transform scale-50 group-hover:scale-100 transition-transform duration-300 shadow-lg backdrop-blur-sm">
-                                  <ZoomIn size={24} />
-                                </div>
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      )}
-                      {item.extraImages?.map((img, index) => {
-                        const currentProjectId = item.extraProjectIds?.[index] || item.projectId;
-                        const currentLink = item.extraLinks?.[index] || item.link;
-
-                        return (
-                          <div key={index} className="rounded-xl overflow-hidden border border-white/10 shadow-lg bg-[#111111]">
-                            {activeTab === "competition" && (currentProjectId || currentLink) ? (
-                              <Link 
-                                to={currentProjectId ? `/project/${currentProjectId}?from=experience` : currentLink!}
-                                state={{ from: 'experience' }}
-                                target={!currentProjectId && currentLink?.startsWith('http') ? "_blank" : "_self"}
-                                rel={!currentProjectId && currentLink?.startsWith('http') ? "noopener noreferrer" : ""}
-                                onClick={(e) => e.stopPropagation()}
-                                className="relative group block cursor-pointer overflow-hidden rounded-lg"
-                              >
-                                <img 
-                                  src={img} 
-                                  alt={`${item.title} 相關圖片 ${index + 1}`} 
-                                  className="w-full h-auto object-cover object-center group-hover:scale-105 transition-transform duration-500" 
-                                />
-                                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                  <div className="bg-black/60 px-4 py-2 rounded-full text-white transform scale-50 group-hover:scale-100 transition-transform duration-300 flex items-center gap-2 shadow-lg backdrop-blur-sm">
-                                    <Eye size={18} />
-                                    <span className="text-sm font-medium">查看詳情</span>
-                                  </div>
-                                </div>
-                              </Link>
-                            ) : (
-                              <div 
-                                className="relative group cursor-pointer overflow-hidden rounded-lg"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  setSelectedImage(img);
-                                }}
-                              >
-                                <img 
-                                  src={img} 
-                                  alt={`${item.title} 相關圖片 ${index + 1}`} 
-                                  className="w-full h-auto object-cover object-center group-hover:scale-105 transition-transform duration-500" 
-                                />
-                                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
-                                  <div className="bg-black/60 p-3 rounded-full text-white transform scale-50 group-hover:scale-100 transition-transform duration-300 shadow-lg backdrop-blur-sm">
-                                    <ZoomIn size={24} />
-                                  </div>
-                                </div>
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
+                    
+                    {activeTab !== "competition" && renderImages(item, false)}
+                    {activeTab === "competition" && <div className="clear-both"></div>}
+                  </div>
                 </div>
-              </div>
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
       ))}
     </div>
   );
@@ -214,11 +280,17 @@ export function Experience() {
   return (
     <section id="experience" className="py-24 md:py-32 bg-[#0a0a0a]">
       <div className="container mx-auto px-6 md:px-12 max-w-4xl">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-white mb-4 tracking-widest uppercase">經驗歷程</h2>
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="text-center mb-16"
+        >
+          <h2 className="text-4xl font-bold text-white mb-4 tracking-widest uppercase">{t("exp.title")}</h2>
           <div className="h-1 w-20 bg-green-500 mx-auto rounded-full"></div>
-          <p className="mt-4 text-gray-400 max-w-2xl mx-auto text-lg">從 2022 年至 2025 年，這裡紀錄著我在設計領域的成長軌跡與獲獎里程碑。</p>
-        </div>
+          <p className="mt-4 text-gray-400 max-w-2xl mx-auto text-lg">{t("exp.desc")}</p>
+        </motion.div>
 
         {/* Tab Selection */}
         <div className="flex justify-center mb-16">
@@ -231,7 +303,7 @@ export function Experience() {
                   : "text-gray-400 hover:text-white"
               }`}
             >
-              競賽經歷
+              {t("exp.tab.competition")}
             </button>
             <button
               onClick={() => setActiveTab("project")}
@@ -241,7 +313,7 @@ export function Experience() {
                   : "text-gray-400 hover:text-white"
               }`}
             >
-              設計專案經歷
+              {t("exp.tab.project")}
             </button>
 
             {/* Animated Tab Background Indicator */}
@@ -258,11 +330,11 @@ export function Experience() {
         <div className="min-h-[500px]">
           {activeTab === "competition" ? (
             <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-              {renderTimeline(competitionData)}
+              {renderTimeline(currentCompetition)}
             </div>
           ) : (
             <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-              {renderTimeline(projectData)}
+              {renderTimeline(currentProject)}
             </div>
           )}
         </div>

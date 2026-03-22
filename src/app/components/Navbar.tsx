@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Globe } from "lucide-react";
 import { Link, useLocation } from "react-router";
+import { useLanguage } from "../context/LanguageContext";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isMobileLangOpen, setIsMobileLangOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const location = useLocation();
+  const { language, setLanguage, t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -54,12 +57,12 @@ export function Navbar() {
   }, [location.pathname, activeSection]);
 
   const navLinks = [
-    { name: "首頁", href: "/", section: "home" },
-    { name: "關於", href: "/#about", section: "about" },
-    { name: "軟體專業", href: "/#skills", section: "skills" },
-    { name: "作品集", href: "/#portfolio", section: "portfolio" },
-    { name: "經歷", href: "/#experience", section: "experience" },
-    { name: "聯絡方式", href: "/#contact", section: "contact" },
+    { name: t("nav.home"), href: "/", section: "home" },
+    { name: t("nav.about"), href: "/#about", section: "about" },
+    { name: t("nav.skills"), href: "/#skills", section: "skills" },
+    { name: t("nav.portfolio"), href: "/#portfolio", section: "portfolio" },
+    { name: t("nav.experience"), href: "/#experience", section: "experience" },
+    { name: t("nav.contact"), href: "/#contact", section: "contact" },
   ];
 
   return (
@@ -78,20 +81,20 @@ export function Navbar() {
           <span className="w-8 h-8 rounded-full border-2 border-green-500 flex items-center justify-center text-green-500 text-sm">
             Y
           </span>
-          個人履歷網站
+          {t("site.title")}
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex gap-8">
+        <div className="hidden md:flex gap-8 items-center">
           {navLinks.map((link) => {
             const isActive = location.pathname === "/" && activeSection === link.section;
             return (
               <Link
                 key={link.name}
                 to={link.href}
-                className={`text-sm uppercase tracking-widest font-medium transition-colors ${
+                className={`text-sm uppercase tracking-widest font-medium transition-all duration-300 transform hover:scale-110 inline-block ${
                   isActive
-                    ? "text-green-500"
+                    ? "text-green-500 scale-105"
                     : "text-gray-300 hover:text-green-400"
                 }`}
               >
@@ -99,15 +102,74 @@ export function Navbar() {
               </Link>
             );
           })}
+          
+          {/* Language Switcher Dropdown */}
+          <div className="relative group ml-4">
+            <button className="flex items-center gap-2 text-gray-300 hover:text-white transition-colors cursor-pointer py-2">
+              <Globe size={18} />
+              <span className="text-sm font-medium">{language === 'zh' ? '中文' : 'EN'}</span>
+            </button>
+            <div className="absolute right-0 top-full mt-0 w-32 bg-[#1a1a1a] border border-white/10 rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-right scale-95 group-hover:scale-100 z-50">
+              <div className="p-2 flex flex-col">
+                <button
+                  onClick={() => setLanguage('zh')}
+                  className={`text-left px-4 py-2 text-sm rounded-lg transition-colors ${language === 'zh' ? 'bg-green-500/20 text-green-500 font-bold' : 'text-gray-300 hover:bg-white/5 hover:text-white'}`}
+                >
+                  中文
+                </button>
+                <button
+                  onClick={() => setLanguage('en')}
+                  className={`text-left px-4 py-2 text-sm rounded-lg transition-colors ${language === 'en' ? 'bg-green-500/20 text-green-500 font-bold' : 'text-gray-300 hover:bg-white/5 hover:text-white'}`}
+                >
+                  English
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Mobile Nav Toggle */}
-        <button
-          className="md:hidden text-gray-300 hover:text-white"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? <X size={28} /> : <Menu size={28} />}
-        </button>
+        {/* Mobile Nav Toggle & Language (Mobile) */}
+        <div className="md:hidden flex items-center gap-4">
+          <div className="relative">
+            <button 
+              className="flex items-center gap-1 text-gray-300 hover:text-white transition-colors cursor-pointer p-1"
+              onClick={() => setIsMobileLangOpen(!isMobileLangOpen)}
+            >
+              <Globe size={20} />
+            </button>
+            <div className={`absolute right-0 top-full mt-2 w-28 bg-[#1a1a1a] border border-white/10 rounded-xl shadow-2xl transition-all duration-300 z-50 ${isMobileLangOpen ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-2'}`}>
+              <div className="p-2 flex flex-col">
+                <button
+                  onClick={() => {
+                    setLanguage('zh');
+                    setIsMobileLangOpen(false);
+                  }}
+                  className={`text-left px-3 py-2 text-sm rounded-lg transition-colors ${language === 'zh' ? 'bg-green-500/20 text-green-500' : 'text-gray-300 hover:bg-white/5'}`}
+                >
+                  中文
+                </button>
+                <button
+                  onClick={() => {
+                    setLanguage('en');
+                    setIsMobileLangOpen(false);
+                  }}
+                  className={`text-left px-3 py-2 text-sm rounded-lg transition-colors ${language === 'en' ? 'bg-green-500/20 text-green-500' : 'text-gray-300 hover:bg-white/5'}`}
+                >
+                  English
+                </button>
+              </div>
+            </div>
+          </div>
+          <button
+            className="text-gray-300 hover:text-white"
+            onClick={() => {
+              setIsOpen(!isOpen);
+              setIsMobileLangOpen(false);
+            }}
+          >
+            {isOpen ? <X size={28} /> : <Menu size={28} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}

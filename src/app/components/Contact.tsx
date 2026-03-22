@@ -1,9 +1,12 @@
 import React, { useState } from "react";
 import { Globe, ChevronDown, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
+import { useLanguage } from "../context/LanguageContext";
+import { motion } from "motion/react";
 
 export function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const { t, language } = useLanguage();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -25,7 +28,7 @@ export function Contact() {
         },
         body: JSON.stringify({
           access_key: "b6c417b9-7b19-4487-a26f-629ef97e608a",
-          subject: `網站聯絡表單：來自 ${data.lastName}${data.firstName}`,
+          subject: `${language === 'en' ? 'Website Contact Form: From' : '網站聯絡表單：來自'} ${data.lastName}${data.firstName}`,
           from_name: `${data.lastName}${data.firstName}`,
           replyto: data.email,
           ...data
@@ -33,11 +36,11 @@ export function Contact() {
       });
 
       if (!response.ok) {
-        throw new Error("傳送失敗");
+        throw new Error(t('contact.error'));
       }
       
-      toast.success("訊息已成功傳送！", {
-        description: "感謝您的來信，我會盡快回覆您。",
+      toast.success(t('contact.success'), {
+        description: t('contact.success_desc'),
         icon: <CheckCircle2 className="text-green-500" />,
         style: {
           background: "#1a1a1a",
@@ -68,9 +71,15 @@ export function Contact() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 mb-16 md:mb-24">
           
           {/* Left Column: Contact Intro */}
-          <div className="order-1">
-            <h2 className="text-3xl md:text-4xl font-light text-white mb-6 md:mb-8 tracking-widest uppercase font-bold">期待您的邀請</h2>
-            <p className="text-gray-300 text-base md:text-lg mb-10 md:mb-16 leading-relaxed max-w-md">如果您目前正在尋找實習生，歡迎與我聯絡。我很期待能有機會參與實際的專案，與團隊一起合作，並從業界前輩身上學習更多設計相關的知識與經驗。</p>
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="order-1"
+          >
+            <h2 className="text-3xl md:text-4xl font-light text-white mb-6 md:mb-8 tracking-widest uppercase font-bold">{t("contact.heading")}</h2>
+            <p className="text-gray-300 text-base md:text-lg mb-10 md:mb-16 leading-relaxed max-w-md">{t("contact.subheading")}</p>
             
             <div className="space-y-4 text-white text-base md:text-lg font-light tracking-wide">
               <p className="flex items-center gap-3">
@@ -86,51 +95,57 @@ export function Contact() {
                 0928 499 061
               </p>
             </div>
-          </div>
+          </motion.div>
           
           {/* Right Column: Form */}
-          <div className="order-2">
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+            className="order-2"
+          >
             <form className="space-y-5 md:space-y-6 bg-[#1a1a1a] p-6 sm:p-8 md:p-10 rounded-2xl border border-white/5" onSubmit={handleSubmit}>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6">
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="firstName" className="text-gray-300 text-sm font-light">名字 *</label>
+                  <label htmlFor="firstName" className="text-gray-300 text-sm font-light">{t("contact.form_firstname")}</label>
                   <input 
                     type="text" 
                     id="firstName" 
                     name="firstName"
                     required 
                     className="bg-white/5 text-white border border-white/10 px-4 py-3 rounded-md focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500 transition-all placeholder-gray-500" 
-                    placeholder="請輸入名字"
+                    placeholder={t("contact.form_placeholder_first")}
                   />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="lastName" className="text-gray-300 text-sm font-light">姓氏 *</label>
+                  <label htmlFor="lastName" className="text-gray-300 text-sm font-light">{t("contact.form_lastname")}</label>
                   <input 
                     type="text" 
                     id="lastName" 
                     name="lastName"
                     required 
                     className="bg-white/5 text-white border border-white/10 px-4 py-3 rounded-md focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500 transition-all placeholder-gray-500" 
-                    placeholder="請輸入姓氏"
+                    placeholder={t("contact.form_placeholder_last")}
                   />
                 </div>
               </div>
 
               <div className="flex flex-col gap-2">
-                <label htmlFor="email" className="text-gray-300 text-sm font-light">電子郵件 *</label>
+                <label htmlFor="email" className="text-gray-300 text-sm font-light">{t("contact.form_email")}</label>
                 <input 
                   type="email" 
                   id="email" 
                   name="email"
                   required 
                   className="bg-white/5 text-white border border-white/10 px-4 py-3 rounded-md focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500 transition-all placeholder-gray-500" 
-                  placeholder="請輸入電子郵件"
+                  placeholder={t("contact.form_placeholder_email")}
                 />
               </div>
 
               <div className="flex flex-col gap-2">
-                <label htmlFor="phone" className="text-gray-300 text-sm font-light">電話</label>
+                <label htmlFor="phone" className="text-gray-300 text-sm font-light">{t("contact.form_phone")}</label>
                 <div className="flex bg-white/5 rounded-md overflow-hidden border border-white/10 focus-within:border-green-500 focus-within:ring-1 focus-within:ring-green-500 transition-all">
                   {/* Phone prefix dropdown mock */}
                   
@@ -139,20 +154,20 @@ export function Contact() {
                     id="phone" 
                     name="phone"
                     className="w-full px-4 py-3 text-white focus:outline-none bg-transparent placeholder-gray-500" 
-                    placeholder="請輸入電話號碼"
+                    placeholder={t("contact.form_placeholder_phone")}
                   />
                 </div>
               </div>
 
               <div className="flex flex-col gap-2">
-                <label htmlFor="message" className="text-gray-300 text-sm font-light">訊息</label>
+                <label htmlFor="message" className="text-gray-300 text-sm font-light">{t("contact.form_message")}</label>
                 <textarea 
                   id="message" 
                   name="message"
                   rows={4} 
                   required
                   className="bg-white/5 text-white border border-white/10 px-4 py-3 rounded-md focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500 transition-all resize-y placeholder-gray-500"
-                  placeholder="歡迎留下您的訊息與聯絡內容"
+                  placeholder={t("contact.form_placeholder_msg")}
                 ></textarea>
               </div>
 
@@ -164,12 +179,12 @@ export function Contact() {
                 {isSubmitting ? (
                   <span className="flex items-center gap-2">
                     <span className="w-5 h-5 border-2 border-black/30 border-t-black rounded-full animate-spin"></span>
-                    傳送中...
+                    {t("contact.form_submitting")}
                   </span>
-                ) : "傳送訊息"}
+                ) : t("contact.form_submit")}
               </button>
             </form>
-          </div>
+          </motion.div>
           
         </div>
         
