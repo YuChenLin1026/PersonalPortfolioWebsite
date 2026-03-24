@@ -4,6 +4,7 @@ import { ChevronDown, ChevronUp, Award, X, ArrowRight, ZoomIn, Eye } from "lucid
 import { ExperienceType } from "../data/portfolio";
 import { useLanguage } from "../context/LanguageContext";
 import { motion, AnimatePresence } from "motion/react";
+import { LazyImage } from "./LazyImage";
 
 export function Experience() {
   const { t, currentCompetition, currentProject } = useLanguage();
@@ -45,6 +46,17 @@ export function Experience() {
   };
 
   const renderTimeline = (data: ExperienceType[]) => {
+    // Helper to format links with experience parameters
+    const getExperienceLink = (baseLink?: string, projectId?: string, expId?: number, tab?: string) => {
+      if (projectId) return `/project/${projectId}?from=experience&expId=${expId}&tab=${tab}`;
+      if (!baseLink) return "";
+      if (baseLink.startsWith('http')) return baseLink;
+      
+      const [path, hash] = baseLink.split('#');
+      const separator = path.includes('?') ? '&' : '?';
+      return `${path}${separator}from=experience&expId=${expId}&tab=${tab}${hash ? `#${hash}` : ''}`;
+    };
+
     // Sort data chronologically (newest first, oldest last)
     const sortedData = [...data].sort((a, b) => {
       const parseDate = (dateStr: string) => {
@@ -66,17 +78,18 @@ export function Experience() {
             <div className="rounded-xl overflow-hidden border border-white/10 shadow-lg bg-[#111111]">
               {activeTab === "competition" && (item.projectId || item.link) ? (
                 <Link 
-                  to={item.projectId ? `/project/${item.projectId}?from=experience&expId=${item.id}&tab=${activeTab}` : item.link!}
-                  state={{ from: 'experience' }}
+                  to={getExperienceLink(item.link, item.projectId, item.id, activeTab)}
+                  state={{ from: 'experience', expId: item.id, tab: activeTab }}
                   target={!item.projectId && item.link?.startsWith('http') ? "_blank" : "_self"}
                   rel={!item.projectId && item.link?.startsWith('http') ? "noopener noreferrer" : ""}
                   onClick={(e) => e.stopPropagation()}
                   className="relative group block cursor-pointer overflow-hidden rounded-lg"
                 >
-                  <img 
+                  <LazyImage 
                     src={item.image} 
                     alt={item.title} 
-                    className="w-full h-auto object-cover object-center group-hover:scale-105 transition-transform duration-500" 
+                    className="w-full h-auto object-cover object-center group-hover:scale-105 transition-transform duration-500 relative z-10" 
+                    containerClassName="w-full h-full"
                   />
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                     <div className="bg-black/60 px-4 py-2 rounded-full text-white transform scale-50 group-hover:scale-100 transition-transform duration-300 flex items-center gap-2 shadow-lg backdrop-blur-sm">
@@ -93,10 +106,11 @@ export function Experience() {
                     setSelectedImage(item.image!);
                   }}
                 >
-                  <img 
+                  <LazyImage 
                     src={item.image} 
                     alt={item.title} 
-                    className="w-full h-auto object-cover object-center group-hover:scale-105 transition-transform duration-500" 
+                    className="w-full h-auto object-cover object-center group-hover:scale-105 transition-transform duration-500 relative z-10" 
+                    containerClassName="w-full h-full"
                   />
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
                     <div className="bg-black/60 p-3 rounded-full text-white transform scale-50 group-hover:scale-100 transition-transform duration-300 shadow-lg backdrop-blur-sm">
@@ -115,17 +129,18 @@ export function Experience() {
               <div key={index} className="rounded-xl overflow-hidden border border-white/10 shadow-lg bg-[#111111]">
                 {activeTab === "competition" && (currentProjectId || currentLink) ? (
                   <Link 
-                    to={currentProjectId ? `/project/${currentProjectId}?from=experience&expId=${item.id}&tab=${activeTab}` : currentLink!}
-                    state={{ from: 'experience' }}
+                    to={getExperienceLink(currentLink, currentProjectId, item.id, activeTab)}
+                    state={{ from: 'experience', expId: item.id, tab: activeTab }}
                     target={!currentProjectId && currentLink?.startsWith('http') ? "_blank" : "_self"}
                     rel={!currentProjectId && currentLink?.startsWith('http') ? "noopener noreferrer" : ""}
                     onClick={(e) => e.stopPropagation()}
                     className="relative group block cursor-pointer overflow-hidden rounded-lg"
                   >
-                    <img 
+                    <LazyImage 
                       src={img} 
                       alt={`${item.title} 相關圖片 ${index + 1}`} 
-                      className="w-full h-auto object-cover object-center group-hover:scale-105 transition-transform duration-500" 
+                      className="w-full h-auto object-cover object-center group-hover:scale-105 transition-transform duration-500 relative z-10" 
+                      containerClassName="w-full h-full"
                     />
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                       <div className="bg-black/60 px-4 py-2 rounded-full text-white transform scale-50 group-hover:scale-100 transition-transform duration-300 flex items-center gap-2 shadow-lg backdrop-blur-sm">
@@ -142,10 +157,11 @@ export function Experience() {
                       setSelectedImage(img);
                     }}
                   >
-                    <img 
+                    <LazyImage 
                       src={img} 
                       alt={`${item.title} 相關圖片 ${index + 1}`} 
-                      className="w-full h-auto object-cover object-center group-hover:scale-105 transition-transform duration-500" 
+                      className="w-full h-auto object-cover object-center group-hover:scale-105 transition-transform duration-500 relative z-10" 
+                      containerClassName="w-full h-full"
                     />
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
                       <div className="bg-black/60 p-3 rounded-full text-white transform scale-50 group-hover:scale-100 transition-transform duration-300 shadow-lg backdrop-blur-sm">
@@ -250,8 +266,8 @@ export function Experience() {
                         ))}
                         {activeTab === "project" && (item.projectId || item.link) && (
                           <Link 
-                            to={item.projectId ? `/project/${item.projectId}?from=experience&expId=${item.id}&tab=${activeTab}` : item.link!}
-                            state={{ from: 'experience' }}
+                            to={getExperienceLink(item.link, item.projectId, item.id, activeTab)}
+                            state={{ from: 'experience', expId: item.id, tab: activeTab }}
                             target={!item.projectId && item.link?.startsWith('http') ? "_blank" : "_self"}
                             rel={!item.projectId && item.link?.startsWith('http') ? "noopener noreferrer" : ""}
                             onClick={(e) => e.stopPropagation()}
@@ -356,10 +372,11 @@ export function Experience() {
           <div 
             className="relative max-w-6xl w-full flex flex-col items-center justify-center animate-in zoom-in-95 duration-300"
           >
-            <img 
+            <LazyImage 
               src={selectedImage} 
               alt="專案圖片" 
-              className="w-auto h-auto max-w-full max-h-[85vh] rounded-lg shadow-2xl border border-white/20 object-contain"
+              className="w-auto h-auto max-w-full max-h-[85vh] rounded-lg shadow-2xl border border-white/20 object-contain relative z-10"
+              containerClassName="max-h-[85vh] flex items-center justify-center"
             />
             <p className="text-gray-400 mt-6 tracking-widest text-sm uppercase">
               點擊任意處關閉
@@ -384,10 +401,11 @@ export function Experience() {
           <div 
             className="relative max-w-5xl w-full max-h-[90vh] flex flex-col items-center justify-center animate-in zoom-in-95 duration-300"
           >
-            <img 
+            <LazyImage 
               src={selectedCertificate} 
               alt="獎狀" 
-              className="w-auto h-auto max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl border border-white/20"
+              className="w-auto h-auto max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl border border-white/20 relative z-10"
+              containerClassName="max-h-[85vh] flex items-center justify-center"
             />
             <p className="text-gray-400 mt-6 text-sm tracking-widest uppercase">點擊任意處關閉</p>
           </div>

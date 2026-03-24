@@ -41,9 +41,9 @@ export function Portfolio() {
               {t("portfolio.desc")}
             </p>
           </div>
-          <button className="hidden md:inline-flex items-center gap-2 text-white hover:text-green-500 transition-colors font-medium border-b border-transparent hover:border-green-500 pb-1 mt-6 md:mt-0">
-            {t("portfolio.more")} <ArrowUpRight size={20} />
-          </button>
+          <Link to="/more-works" className="hidden md:inline-flex items-center gap-2 px-6 py-3 bg-green-500/10 text-green-400 hover:bg-green-500 hover:text-black transition-all duration-300 font-medium rounded-full border border-green-500/30 hover:border-green-500 shadow-[0_0_15px_rgba(34,197,94,0.1)] hover:shadow-[0_0_20px_rgba(34,197,94,0.4)] mt-6 md:mt-0 group uppercase tracking-widest text-sm">
+            {t("portfolio.more")} <ArrowUpRight size={18} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+          </Link>
         </motion.div>
 
         {/* CSS Grid (九宮格 3x3 on large screens) */}
@@ -107,10 +107,10 @@ export function Portfolio() {
           ))}
         </div>
         
-        <div className="mt-12 text-center md:hidden">
-          <button className="inline-flex items-center gap-2 text-white hover:text-green-500 transition-colors font-medium border-b border-transparent hover:border-green-500 pb-1">
-            {t("portfolio.more")} <ArrowUpRight size={20} />
-          </button>
+        <div className="mt-16 text-center md:hidden">
+          <Link to="/more-works" className="inline-flex items-center gap-2 px-8 py-4 bg-green-500/10 text-green-400 hover:bg-green-500 hover:text-black transition-all duration-300 font-bold rounded-full border border-green-500/30 hover:border-green-500 shadow-[0_0_15px_rgba(34,197,94,0.1)] hover:shadow-[0_0_20px_rgba(34,197,94,0.4)] uppercase tracking-widest group text-sm w-full justify-center">
+            {t("portfolio.more")} <ArrowUpRight size={18} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+          </Link>
         </div>
       </div>
 

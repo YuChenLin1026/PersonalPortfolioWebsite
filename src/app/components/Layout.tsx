@@ -3,7 +3,6 @@ import { Outlet, useLocation } from "react-router";
 import { Toaster } from "sonner";
 import { Navbar } from "./Navbar";
 import { Contact } from "./Contact";
-import { CustomCursor } from "./CustomCursor";
 import { BackToTop } from "./BackToTop";
 import { AnimatePresence, motion } from "motion/react";
 
@@ -13,7 +12,6 @@ export function Layout() {
 
   return (
     <div className="font-sans min-h-screen bg-[#121212] text-white selection:bg-green-500/30 selection:text-green-200">
-      <CustomCursor />
       <Navbar />
       <AnimatePresence mode="wait">
         <motion.main

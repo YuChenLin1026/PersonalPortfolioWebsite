@@ -10,7 +10,7 @@ type TabKey = "平面" | "3D" | "網頁" | "AI";
 const skillData: Record<TabKey, { name: string; progress: number }[]> = {
   平面: [
     { name: "Illustrator", progress: 85 },
-    { name: "Photoshop", progress: 60 },
+    { name: "Photoshops", progress: 60 },
     { name: "Canva", progress: 90 },
   ],
   "3D": [
@@ -59,7 +59,7 @@ export function Skills() {
           <div className="h-1 w-20 bg-green-500 mx-auto rounded-full"></div>
           <p className="mt-4 text-gray-400 max-w-2xl mx-auto text-lg">{t("skills.desc")}</p>
           <p className="mt-2 text-green-500/80 text-sm">
-            {language === 'en' ? '(Skills are expressed as a percentage of proficiency)' : '（各項技能以百分比表示熟練程度）'}
+            {t('skills.proficiency_note')}
           </p>
         </motion.div>
 
@@ -82,7 +82,7 @@ export function Skills() {
               }`}
             >
               {tabIcons[tab]}
-              {language === 'en' ? (tab === '平面' ? '2D Design' : tab === '網頁' ? 'Web Design' : tab) : tab}
+              {tab === '平面' ? t('skills.tab_2d') : tab === '3D' ? t('skills.tab_3d') : tab === '網頁' ? t('skills.tab_web') : t('skills.tab_ai')}
             </button>
           ))}
         </motion.div>
@@ -132,10 +132,10 @@ export function Skills() {
                           alt="Illustrator" 
                           className="w-full h-full object-cover" 
                         />
-                      ) : skill.name === "Photoshop" ? (
+                      ) : skill.name === "Photoshops" ? (
                         <ImageWithFallback 
                           src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFo0J6E3t1f-LsIqy_sgwody_oh3viUwV66Q&s" 
-                          alt="Photoshop" 
+                          alt="Photoshops" 
                           className="w-full h-full object-cover" 
                         />
                       ) : skill.name === "Canva" ? (

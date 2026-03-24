@@ -28,7 +28,7 @@ export function Contact() {
         },
         body: JSON.stringify({
           access_key: "b6c417b9-7b19-4487-a26f-629ef97e608a",
-          subject: `${language === 'en' ? 'Website Contact Form: From' : '網站聯絡表單：來自'} ${data.lastName}${data.firstName}`,
+          subject: `${t('contact.form_subject')} ${data.lastName}${data.firstName}`,
           from_name: `${data.lastName}${data.firstName}`,
           replyto: data.email,
           ...data
@@ -52,8 +52,8 @@ export function Contact() {
       // 重設表單
       (e.target as HTMLFormElement).reset();
     } catch (error) {
-      toast.error("傳送失敗", {
-        description: "請稍後再試，或直接透過電子郵件與我聯絡。",
+      toast.error(t('contact.error'), {
+        description: t('contact.error_desc'),
         style: {
           background: "#1a1a1a",
           color: "#fff",
@@ -190,10 +190,10 @@ export function Contact() {
         
         {/* Bottom Footer */}
         <div className="flex flex-col md:flex-row justify-between items-center border-t border-white/10 pt-8 text-gray-500 text-sm gap-4 md:gap-0">
-          <p className="text-center md:text-left">© 2026 Yu-Chen Lin. All rights reserved.</p>
+          <p className="text-center md:text-left">{t('contact.copyright')}</p>
           <div className="flex flex-wrap justify-center gap-4 md:gap-6">
-            <a href="#" className="hover:text-green-400 transition-colors">隱私權政策</a>
-            <a href="#" className="hover:text-green-400 transition-colors">服務條款</a>
+            <a href="#" className="hover:text-green-400 transition-colors">{t('contact.privacy')}</a>
+            <a href="#" className="hover:text-green-400 transition-colors">{t('contact.terms')}</a>
           </div>
         </div>
       </div>

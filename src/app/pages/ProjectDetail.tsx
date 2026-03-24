@@ -3,6 +3,8 @@ import { useParams, Link, useLocation, useSearchParams } from "react-router";
 import { ArrowLeft, Calendar, Tag, Wrench, ChevronRight, X, ZoomIn, Users } from "lucide-react";
 import { portfolioData } from "../data/portfolio";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { LazyImage } from "../components/LazyImage";
+import { LazyIframe } from "../components/LazyIframe";
 import { useLanguage } from "../context/LanguageContext";
 
 export function ProjectDetail() {
@@ -82,24 +84,32 @@ export function ProjectDetail() {
       {/* Lightbox for zooming images */}
       {lightboxImg && (
         <div 
-          className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 md:p-12 cursor-zoom-out transition-opacity duration-300"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-10 bg-black/90 backdrop-blur-sm animate-in fade-in duration-300 cursor-zoom-out"
           onClick={() => setLightboxImg(null)}
         >
           <button 
-            className="absolute top-6 right-6 text-white/70 hover:text-white bg-black/50 p-2 rounded-full transition-colors z-50"
+            className="absolute top-6 right-6 md:top-10 md:right-10 p-3 bg-white/10 hover:bg-white/20 rounded-full text-white transition-colors duration-200 shadow-lg z-[110]"
             onClick={(e) => {
               e.stopPropagation();
               setLightboxImg(null);
             }}
+            aria-label="Close fullscreen view"
           >
-            <X size={32} />
+            <X size={28} />
           </button>
-          <img 
-            src={lightboxImg} 
-            alt="Enlarged view" 
-            className="max-w-full max-h-full object-contain rounded-lg shadow-2xl shadow-green-500/10"
-            onClick={(e) => e.stopPropagation()}
-          />
+          
+          <div className="relative max-w-6xl w-full flex flex-col items-center justify-center animate-in zoom-in-95 duration-300">
+            <LazyImage 
+              src={lightboxImg} 
+              alt="Enlarged view" 
+              className="w-auto h-auto max-w-full max-h-[85vh] rounded-lg shadow-2xl border border-white/20 object-contain relative z-10"
+              onClick={(e) => e.stopPropagation()}
+              containerClassName="max-h-[85vh] flex items-center justify-center"
+            />
+            <p className="text-gray-400 mt-6 tracking-widest text-sm uppercase text-center w-full">
+              點擊任意處關閉
+            </p>
+          </div>
         </div>
       )}
 
@@ -207,17 +217,16 @@ export function ProjectDetail() {
             {'videoUrl' in project && typeof project.videoUrl === 'string' && (
               <section>
                 <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 flex items-center gap-3">
-                  <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> 影片展示
+                  <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> {t("project.video")}
                 </h2>
                 <div className="w-full aspect-video rounded-2xl overflow-hidden shadow-lg border border-white/5 bg-[#1a1a1a]">
                   {project.videoUrl.includes('youtube.com') || project.videoUrl.includes('youtu.be') ? (
-                    <iframe 
+                    <LazyIframe 
                       src={project.videoUrl.includes('watch?v=') ? project.videoUrl.replace('watch?v=', 'embed/') : project.videoUrl.includes('youtu.be/') ? project.videoUrl.replace('youtu.be/', 'youtube.com/embed/') : project.videoUrl.includes('youtube.com/shorts/') ? project.videoUrl.replace('youtube.com/shorts/', 'youtube.com/embed/') : project.videoUrl} 
                       title={`${project.title} Video`}
                       className="w-full h-full"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                      allowFullScreen
-                    ></iframe>
+                    />
                   ) : project.videoUrl.endsWith('.mp4') || project.videoUrl.includes('.mp4?') ? (
                     <video 
                       src={project.videoUrl} 
@@ -227,13 +236,12 @@ export function ProjectDetail() {
                       preload="metadata"
                     />
                   ) : (
-                    <iframe 
+                    <LazyIframe 
                       src={project.videoUrl} 
                       title={`${project.title} Video`}
                       className="w-full h-full"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                      allowFullScreen
-                    ></iframe>
+                    />
                   )}
                 </div>
               </section>
@@ -260,9 +268,7 @@ export function ProjectDetail() {
                         </svg>
                       </summary>
                       <p className="text-gray-400 leading-relaxed font-light whitespace-pre-line mt-4">
-                        {project.id === 1 
-                          ? step.details.replace(/訊.*?互不干涉/g, '訊號互不干涉') 
-                          : step.details}
+                        {step.details}
                       </p>
                     </details>
                   </div>
@@ -295,14 +301,14 @@ export function ProjectDetail() {
             {project.id === 5 && (
               <section className="mb-24">
                 <h2 className="text-2xl md:text-3xl font-bold text-white mb-8 flex items-center gap-3">
-                  <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> {language === 'en' ? "New Life in Fertile Soil - Biodegradable Shell Proposal" : "沃土新生-可分解外殼企畫書"}
+                  <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> {t("project.doc_alt_2")}
                 </h2>
                 <div className="w-full aspect-[4/3] md:aspect-video rounded-3xl overflow-hidden border border-white/5 shadow-xl bg-[#1a1a1a]">
-                  <iframe 
+                  <LazyIframe 
                     src="https://drive.google.com/file/d/1kE3FwcnZU6JpuMK159-msuXQpOuCyu8q/preview" 
                     className="w-full h-full border-0"
                     allow="autoplay"
-                    title="沃土新生-可分解外殼企畫書"
+                    title={t("project.doc_alt_2")}
                   />
                 </div>
               </section>
@@ -331,8 +337,8 @@ export function ProjectDetail() {
                       ))}
                     </div>
                   ) : typeof (project as any).posterUrl === 'string' && ((project as any).posterUrl.includes('drive.google.com') || (project as any).posterUrl.includes('visual-paradigm.com')) ? (
-                    <div className="w-full aspect-[4/3] md:aspect-[3/4] max-h-[800px] rounded-2xl overflow-hidden border border-white/5">
-                      <iframe 
+                    <div className="w-full aspect-[4/3] md:aspect-[3/4] max-h-[800px] rounded-2xl overflow-hidden border border-white/5 bg-[#1a1a1a]">
+                      <LazyIframe 
                         src={(project as any).posterUrl.replace('/view?usp=sharing', '/preview').replace('/view?usp=drive_link', '/preview')} 
                         className="w-full h-full border-0"
                         allow="autoplay"
@@ -359,10 +365,10 @@ export function ProjectDetail() {
             {(project as any).pdfEmbed && (
               <section className="mt-8 mb-24">
                 <h2 className="text-2xl md:text-3xl font-bold text-white mb-8 flex items-center gap-3">
-                  <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> {project.id === 8 ? (language === 'en' ? "Dialogue between Image and History - Design Process of 'Untold Herstory' Special Screening Event" : "影像與歷史的對話——《流麻溝十五號》電影特映活動設計歷程") : t("project.doc")}
+                  <span className="w-8 h-1.5 bg-green-500 rounded-full inline-block"></span> {project.id === 8 ? t("project.doc_alt_1") : t("project.doc")}
                 </h2>
                 <div className="w-full aspect-[4/3] md:aspect-video rounded-3xl overflow-hidden border border-white/5 shadow-xl bg-[#1a1a1a]">
-                  <iframe 
+                  <LazyIframe 
                     src={(project as any).pdfEmbed.replace('/view?usp=sharing', '/preview')} 
                     className="w-full h-full border-0"
                     allow="autoplay"
@@ -415,11 +421,11 @@ export function ProjectDetail() {
                           ) : (
                             <>
                               <p className="text-xl text-white font-medium leading-relaxed">{t("project.team_project")}</p>
-                              <p className="text-[15px] text-white font-medium leading-relaxed">{language === 'en' ? 'Members: ' : '團隊人員：'}{(project as any).team.members.replace(/\s*\/\s*/g, ' / ')}</p>
+                              <p className="text-[15px] text-white font-medium leading-relaxed">{t('project.members')}{(project as any).team.members.replace(/\s*\/\s*/g, ' / ')}</p>
                             </>
                           )}
                           {(project as any).team.advisors && (
-                            <p className="text-[15px] text-white font-medium leading-relaxed mt-2">{language === 'en' ? 'Advisors: ' : '指導老師：'}{(project as any).team.advisors.replace(/\s*\/\s*/g, ' / ')}</p>
+                            <p className="text-[15px] text-white font-medium leading-relaxed mt-2">{t('project.advisors')}{(project as any).team.advisors.replace(/\s*\/\s*/g, ' / ')}</p>
                           )}
                         </>
                       )}

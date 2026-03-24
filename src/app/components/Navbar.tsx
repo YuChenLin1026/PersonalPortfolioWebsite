@@ -76,9 +76,9 @@ export function Navbar() {
         <Link
           to="/"
           onClick={() => setIsOpen(false)}
-          className="text-xl md:text-2xl font-bold tracking-wider text-white hover:text-green-500 transition-colors flex items-center gap-2"
+          className="text-xl md:text-2xl font-bold tracking-wider text-white hover:text-green-500 transition-all duration-300 transform hover:scale-105 flex items-center gap-2 group"
         >
-          <span className="w-8 h-8 rounded-full border-2 border-green-500 flex items-center justify-center text-green-500 text-sm">
+          <span className="w-8 h-8 rounded-full border-2 border-green-500 flex items-center justify-center text-green-500 text-sm transition-transform duration-300 group-hover:scale-110">
             Y
           </span>
           {t("site.title")}
@@ -87,7 +87,15 @@ export function Navbar() {
         {/* Desktop Nav */}
         <div className="hidden md:flex gap-8 items-center">
           {navLinks.map((link) => {
-            const isActive = location.pathname === "/" && activeSection === link.section;
+            const isPortfolioRelatedPath = location.pathname === "/more-works" || location.pathname.startsWith("/project/");
+            let isActive = false;
+            
+            if (location.pathname === "/") {
+              isActive = activeSection === link.section;
+            } else if (isPortfolioRelatedPath && link.section === "portfolio") {
+              isActive = true;
+            }
+
             return (
               <Link
                 key={link.name}
@@ -180,7 +188,15 @@ export function Navbar() {
       >
         <div className="flex flex-col gap-6">
           {navLinks.map((link) => {
-            const isActive = location.pathname === "/" && activeSection === link.section;
+            const isPortfolioRelatedPath = location.pathname === "/more-works" || location.pathname.startsWith("/project/");
+            let isActive = false;
+            
+            if (location.pathname === "/") {
+              isActive = activeSection === link.section;
+            } else if (isPortfolioRelatedPath && link.section === "portfolio") {
+              isActive = true;
+            }
+
             return (
               <Link
                 key={link.name}

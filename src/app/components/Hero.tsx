@@ -8,7 +8,7 @@ import { motion } from "motion/react";
 let isInitialHeroLoad = true;
 
 export function Hero() {
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const fullText = "I'm\nYu Chen\nLin.";
   const [displayedText, setDisplayedText] = useState("");
   const [isTypingComplete, setIsTypingComplete] = useState(false);
@@ -59,7 +59,7 @@ export function Hero() {
         <img
           src={heroImage}
           alt="Yu Chen Lin Background"
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-cover object-[75%_center] md:object-center"
         />
         {/* Overlay: bg-black/20 儀表遮罩疊加層 */}
         <div className="absolute inset-0 bg-black/50 z-10"></div>
@@ -102,11 +102,11 @@ export function Hero() {
             <Link 
               to="/#portfolio" 
               className="flex items-center justify-center px-6 py-2.5 bg-green-500 text-black font-bold rounded-full hover:bg-green-400 hover:shadow-[0_0_20px_rgba(34,197,94,0.4)] transition-all text-base"
-            >{language === 'en' ? 'View Works' : '檢視作品'}</Link>
+            >{t('hero.cta')}</Link>
             <Link 
               to="/#contact" 
               className="flex items-center justify-center px-6 py-2.5 bg-black/30 border border-white/50 text-white font-bold rounded-full hover:bg-white/10 hover:border-white transition-all text-base"
-            >{language === 'en' ? 'Contact Me' : '聯絡我'}</Link>
+            >{t('nav.contact')}</Link>
           </motion.div>
         </div>
         
