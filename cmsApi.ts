@@ -201,8 +201,8 @@ export async function migrateBundledAssets(
     return (
       value.startsWith("blob:") ||
       (media &&
-        ((value.startsWith("/") && !value.startsWith("//")) ||
-          value.startsWith(location.origin + "/") ||
+        ((value.startsWith(import.meta.env.BASE_URL) && !value.startsWith("//")) ||
+          value.startsWith(location.origin + import.meta.env.BASE_URL) ||
           /^https:\/\/[^/]*(makeproxy|figmacachedpreview)[^/]*\//.test(value)))
     )
   }
