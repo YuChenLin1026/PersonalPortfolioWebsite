@@ -148,6 +148,14 @@ const ProjectRow = ({
   const [activeIndex, setActiveIndex] = useState(0)
   const [touchStartX, setTouchStartX] = useState<number | null>(null)
   const totalImages = work.images.length
+  const cms = useCMS()
+  // PDF titles in work.pdfUrls are shared by both languages; prefer the
+  // language-specific title stored on the CMS work when there is one.
+  const pdfTitle = (pdf: any) =>
+    (cms.document as any)?.works
+      ?.find((w: any) => String(w.id) === String(work.id))
+      ?.[language]?.pdfUrls?.find((p: any) => p.url === pdf.url)?.title ||
+    pdf.title
 
   const handleTouchStart = (e: React.TouchEvent) =>
     setTouchStartX(e.touches[0].clientX)
@@ -423,7 +431,7 @@ const ProjectRow = ({
           {work.pdfUrls.map((pdf: any) => (
             <div key={pdf.url} className="mb-8">
               <p className="text-gray-400 text-sm mb-3">
-                {pdf.title}
+                {pdfTitle(pdf)}
                 {work.id === "m6" &&
                   pdf.url.includes("1FrAeMnGNpe3G8H8o9S_QafTUT_mwKnT4") && (
                     <a
@@ -471,7 +479,7 @@ const ProjectRow = ({
                       <img
                         key={page}
                         src={page}
-                        alt={`${pdf.title} · ${pageIndex + 1} / 7`}
+                        alt={`${pdfTitle(pdf)} · ${pageIndex + 1} / 7`}
                         className="w-full h-auto block"
                         loading="lazy"
                       />
@@ -482,7 +490,7 @@ const ProjectRow = ({
                     src={pdf.url}
                     className="w-full h-full border-0"
                     allow="autoplay"
-                    title={pdf.title}
+                    title={pdfTitle(pdf)}
                   />
                 )}
               </div>
