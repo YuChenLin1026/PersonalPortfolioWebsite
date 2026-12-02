@@ -176,6 +176,11 @@ export function ProjectDetail() {
           }
           alt={project.title}
           className="w-full h-full object-cover object-center"
+          style={
+            (project as any).bannerPosition
+              ? { objectPosition: (project as any).bannerPosition }
+              : undefined
+          }
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/60 to-[#121212]/20"></div>
 
