@@ -18,8 +18,23 @@ export function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="bg-black/60 backdrop-blur-xl border border-white/10 rounded-2xl md:rounded-3xl p-6 sm:p-10 md:p-16 shadow-[0_8px_32px_0_rgba(0,0,0,0.36)] relative overflow-hidden"
+            className="rounded-2xl md:rounded-3xl p-6 sm:p-10 md:p-16 shadow-[0_8px_32px_0_rgba(0,0,0,0.36)] relative overflow-hidden"
           >
+            
+            {/* Flowing Laser Border Effect (Spinning Conic Gradient) */}
+            <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none rounded-2xl md:rounded-3xl">
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ repeat: Infinity, duration: 4, ease: "linear" }}
+                className="absolute inset-[-50%] w-[200%] h-[200%]"
+                style={{
+                  background: 'conic-gradient(from 0deg, transparent 70%, rgba(34, 197, 94, 0.4) 85%, rgba(34, 197, 94, 1) 100%)',
+                }}
+              />
+            </div>
+            
+            {/* Inner Dark Background Mask (creates the 1px glowing border) */}
+            <div className="absolute inset-[1px] bg-[#0a0a0a]/95 backdrop-blur-xl rounded-[15px] md:rounded-[23px] z-0 pointer-events-none shadow-[inset_0_0_30px_rgba(0,0,0,0.8)]" />
             
             {/* Background Decorative Gradient */}
             <div className="absolute -top-40 -right-40 w-60 md:w-80 h-60 md:h-80 bg-green-500/20 rounded-full blur-[80px] md:blur-[100px]"></div>
@@ -91,7 +106,7 @@ export function About() {
                 </p>
                 <p>
                   <strong className="block text-green-500 mb-1">{t("about.intro_label")}</strong>
-                  <span>{t("about.intro_val")}</span>
+                  <span className="inline-block mt-2">{t("about.intro_val")}</span>
                 </p>
                 
                 

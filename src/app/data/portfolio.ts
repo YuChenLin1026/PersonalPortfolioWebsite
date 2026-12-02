@@ -1,11 +1,12 @@
+import { internshipPortfolioZh } from "../../../internship_report_content_v2"
+
 // HELLO WORLD
 export const _portfolioData = [
   {
     id: 1,
     title: "STARVESSEL\u00A0HALO\n行動電源",
     brief: "工業仿生產品建模與設計",
-    imgUrl:
-      "https://i.meee.com.tw/RnWTGC5.png",
+    imgUrl: "https://i.meee.com.tw/RnWTGC5.png",
     bannerUrl: "https://i.meee.com.tw/r3JfVvg.png",
     videoUrl: "https://www.youtube.com/shorts/H45J3gs0_x8?feature=share",
     coverPosition: "53% 50%",
@@ -15,21 +16,25 @@ export const _portfolioData = [
     description:
       "StarVessel Halo 是一款為現代行動生活設計的多功能行動電源裝置。隨著人們在旅行、通勤與戶外活動中對電力需求的增加，傳統行動電源往往僅提供單一充電功能，缺乏整合性與多元化的使用情境。因此，本專案以「多功能整合」與「未來科技感」為核心概念，並結合仿生設計的主題，重新思考行動電源在日常生活中的角色。\n\n透過整合無線充電、隱藏式摺疊插頭、多點吸附結構與 LED 能量顯示設計，StarVessel Halo 不僅是一個行動電源，也能在不同情境中轉換為桌面充電座與手機支撐裝置，使充電行為更加便利且直覺。",
     designConcept:
-      "StarVessel Halo 是一款為現代行動生活設計的多功能行動電源裝置。隨著人們在旅行、通勤與戶外活動中對電力需求的增加，傳統行動電源往往僅提供單一充電功能，缺乏整合性與多元化的使用情境。因此，本專案以「多功能整合」與「未來科技感」為核心概念，並結合仿生設計的主題，重新思考行動電源在日常生活中的角色。透過整合無線充電、隱藏式摺疊插頭、多點吸附結構與 LED 能量顯示設計，StarVessel Halo 不僅是一個行動電源，也能在不同情境中轉換為桌面充電座與手機支撐裝置，使充電行為更加便利且直覺。",
+      "StarVessel Halo 是一款為現代行��生活設計的多功能行動電源裝置。隨著人們在旅行、通勤與戶外活動中對電力需求的增加，傳統行動電源往往僅提供單一充電功能，缺乏整合性與多元化的使用情境。因此，本專案以「多功能整合」與「未來科技感」為核心概念，並結合仿生設計的主題，重新思考行動電源在日常生活中的角色。透過整合無線充電、隱藏式摺疊插頭、多點吸附結構與 LED 能量顯示設計，StarVessel Halo 不僅是一個行動電源，也能在不同情境中轉換為桌面充電座與手機支撐裝置，使充電行為更加便利且直覺。",
     gallery: [
       "https://i.meee.com.tw/NGIh01s.jpg",
       "https://i.meee.com.tw/Co2eiWB.jpg",
       "https://i.meee.com.tw/SZKvCEw.jpg",
       "https://i.meee.com.tw/yibU4Lf.png",
     ],
-    posterUrl: [
-      "https://i.meee.com.tw/dzHeT4x.png"
-    ],
+    posterUrl: ["https://i.meee.com.tw/dzHeT4x.png"],
     challenge:
       "本專案希望設計一款不只是概念造型，而是具備實際可行性的多功能行動電源裝置。然而，在產品設計過程中，我發現自己電子結構與電路配置的理解有限，因此如何在有限體內整合電源模組、無線充電與 LED 顯示系統，成為設計過程中的主要挑戰。",
     solution:
       "為了讓設計更貼近實際應用，我主動前往電子材料行，向店家請教行動電源與無線充電模組的基本電路結構，並了解不同元件的接線方式與運作原理。透過與店家的交流與查詢相關資料,逐步理解電子元件的配置方式，並將這些資訊回饋到產品設計之中，使設計不僅停留在外觀概念，也更接近可實現的產品形式。",
-    tools: ["PTC Creo", "3D Print", "Adobe Illustrator", "Adobe Photoshop", "AutoCAD"],
+    tools: [
+      "PTC Creo",
+      "3D Print",
+      "Adobe Illustrator",
+      "Adobe Photoshop",
+      "AutoCAD",
+    ],
     process: [
       {
         phase: "觀察與啟發：仿生概念的產生",
@@ -49,7 +54,7 @@ export const _portfolioData = [
       {
         phase: "電路研究與功能整合",
         details:
-          "本階段目標在於實踐「可運行」的原型，將仿生外殼與功能核心結合，驗證全能充電中樞的可行性。\n\n電路規劃與佈置：\n深入研究 Qi 無線充電感應線圈與多孔輸出（USB/Type-C）硬體配置。在維持外殼美觀的前提下，確保內部電子組件運作順暢且訊號互不干涉。\n\n空間配置挑戰：\n針對海星腔體內的狹小空間進行整合。因應內部容積限制，採取電池室外部配置的策略，優先確保核心電路板與感應線圈的穩定排佈。\n\n視覺互動模擬：\n中央光環（Halo）設計用於模擬電量與充電狀態。透過燈光色彩變化與分段長度的變換，將抽象的電量視覺化，為仿生造型注入動態的數位生命力。\n\n最終產出與反思：\n成功開發出具備實體電力輸出能力的 StarVessel Halo。即便作為原型階段，在供電效能上尚不及市售量產行動電源，但在產品外觀的仿生突破與異材質整合上，已完成了從觀察到實作的高度跨越。",
+          "本階段目標在於實踐「可運行」的原型，將仿生外殼與功能核心結合，驗���全能充電中樞的可行性。\n\n電路規劃與佈置：\n深入研究 Qi 無線充電感應線圈與多孔輸出（USB/Type-C）硬體配置。在維持外殼美觀的前提下，確保內部電子組件運作順暢且訊號互不干涉。\n\n空間配置挑戰：\n針對海星腔體內的狹小空間進行整合。因應內部容積限制，採取電池室外部配置的策略，優先確保核心電路板與感應線圈的穩定排佈。\n\n視覺互動模擬：\n中央光環（Halo）設計用於模擬電量與充電狀態。透過燈光色彩變化與分段長度的變換，將抽象的電量視覺化，為仿生造型注入動態的數位生命力。\n\n最終產出與反思：\n成功開發出具備實體電力輸出能力的 StarVessel Halo。即便作為原型階段，在供電效能上尚不及市售量產行動電源，但在產品外觀的仿生突破與異材質整合上，已完成了從觀察到實作的高度跨越。",
       },
     ],
     reflection:
@@ -59,8 +64,7 @@ export const _portfolioData = [
     id: 2,
     title: "Channel航向公平\n視障開放水域游泳引導系統",
     brief: "創新科技與工業設計的結合",
-    imgUrl:
-      "https://i.meee.com.tw/TZ9xXJU.png",
+    imgUrl: "https://i.meee.com.tw/TZ9xXJU.png",
     coverPosition: "50% 0%",
     coverScale: "115%",
     category: "運動科技工業產品",
@@ -68,7 +72,7 @@ export const _portfolioData = [
     description:
       "Channel 是一套為視障者設計的開放水域游泳導引系統，旨��解決視障運動員在海洋、湖泊等環境中缺乏方向感與安全資訊的問題。系統由震動導引手環、定位浮標與賽事監控 App 組成，透過 GPS 定位與觸覺震動提示，協助泳者即時修正航向、維持配速並安全完成賽程。後端平台可同步監控選手位置與狀態，在突發情況時快速啟動救援機制。此設計以「觸覺等效視覺」為核心，提升開放水域賽事的安全性、公平性與參與包容性，讓視障者能更自信且安全地挑戰水域運動。",
     designConcept:
-      "本設計以「觸覺等效視覺」為核心概念，將視覺資訊轉化為可感知的震動語言，讓視障者在開放水域中能清楚掌握方向與距離。產品造型以流線與圓角構造為主，呼應水域環境的流動感，同時降低使用時的阻力與碰撞風險。整體設計強調功能與情感的平衡：在科技導引與安全機制之下，仍保留運動本身的自主性與公平性。透過簡潔的介面、清晰的觸覺回饋與穩定的航道系統，建立一種更包容的水域運動體驗，體現「平等參與」與「以設計改善社會」的理念。",
+      "本設計以「觸覺等效視覺」為核心概念，將視覺資訊轉化為可感知的震動語言，讓視障者在開放水域中���清楚掌握方向與距離。產品造型以流線與圓角構造為主，呼應水域環境的流動感，同時降低使用時的阻力與碰撞風險。整體設計強調功能與情感的平衡：在科技導引與安全機制之下，仍保留運動本身的自主性與公平性。透過簡潔的介面、清晰的觸覺回饋與穩定的航道系統，建立一種更包容的水域運動體驗，體現「平等參與」與「以設計改善社會」的理念。",
     gallery: [
       "https://i.meee.com.tw/UCsUP4y.jpg",
       "https://i.meee.com.tw/uW1jbGR.jpg",
@@ -78,22 +82,17 @@ export const _portfolioData = [
     bannerUrl: "https://i.meee.com.tw/06CzWJm.png",
     posterUrl: [
       "https://i.meee.com.tw/JPTb7VG.jpg",
-      "https://i.meee.com.tw/L3iwCd4.jpg"
+      "https://i.meee.com.tw/L3iwCd4.jpg",
     ],
     team: {
       members: "林煜宸/張陳豪",
-      advisors: "李鍇朮 / 張瑋真"
+      advisors: "李鍇朮 / 張瑋真",
     },
     challenge:
       "在產品造型設計上，本專案最大的挑戰來自於曲面建模的複雜度。\n為了呈現原始草圖中的造型構想，我將浮標外觀設計為上方三角形逐漸過渡到底部圓形的結構。這種由幾何三角形轉換為圓形底座的造型，使曲面在過渡過程中必須同時兼顧流暢度與比例平衡，因此在3D建模階段增加了相當的難度。",
     solution:
       "在實際建模過程中，為了讓曲面轉折自然、不產生不必要的折線或變形，我在 Creo 的曲面建模與邊界控制上花費大量時間反覆調整。過程中我也主動向指導老師請教相關的建模技巧，並重新複習與學習 Creo 的曲面建模課程，以更深入理解曲面建立與邊界控制的方法。透過控制曲面連續性、修整過渡線，以及多次重新建立曲面與邊界關係，逐步優化曲面的流暢度與整體比例，最終讓造型既能符合原始設計概念，也能維持產品的整體美感與結構合理性。",
-    tools: [
-      "Illustrator",
-      "Canva",
-      "3D Print",
-      "PTC Creo",
-    ],
+    tools: ["Illustrator", "Canva", "3D Print", "PTC Creo"],
     process: [
       {
         phase: "前期研究",
@@ -131,31 +130,34 @@ export const _portfolioData = [
     id: 3,
     title: "Re-clip\n打造展覽新篇章",
     brief: "展場設計與工業設計的結合",
-    imgUrl:
-      "https://i.meee.com.tw/4sQ7vIT.jpg",
+    imgUrl: "https://i.meee.com.tw/4sQ7vIT.jpg",
     bannerUrl: "https://i.meee.com.tw/rFYjTho.png",
     category: "室內展場設計 / 展場產品設計",
     date: "尚在參加競賽中",
-    availableDate: "2026/04/15",
+    availableDate: "2026/04/17 18:00:00",
     team: {
       members: "林煜宸 / 楊欣頤 / 吳易軒",
       advisors: "張瑋真",
     },
     description:
-      "本專案「RE CLIP」以創新展覽產品模組化設施為出發點，針對傳統戶外展覽在材料浪費、組裝效率低與視覺整合不足等問題，提出一套兼具永續性與靈活性的展架系統。設計以「可重複使用」、「輕量化」與「磁吸結構」為核心，透過回收塑膠再製成高強度展板，結合磁吸卡扣與模組化連接設計，使展架能快速組裝、自由拼接並重複利用。此系統不僅有效降低佈展成本與環境負擔，也提升展場空間的配置彈性與品牌呈現一致性，進一步打造兼具機能、美感與永續價值的未來展覽模式。",
+      "RE-CLIP 是一套以「循環經濟」為核心的模組化戶外展演系統，針對現今展覽產業中高浪費、高成本與低彈性的問題，提出一個可重複使用、快速組裝且具高度擴展性的解決方案。\n\n本系統以回收塑膠再製板材為主要材料，透過標準化模組與磁吸結構，使使用者能依據不同場域需求，自由組構展示牆、展示台、座椅或空間裝置。RE-CLIP 不僅降低一次性展材的使用，也大幅提升搭建效率與運輸便利性，讓展覽從「一次性搭建」轉變為「可循環使用的系統」。\n\n本設計主要應用於戶外市集、品牌展覽、公共展示與教育場域，並透過模組化邏輯，建立一套可擴展至不同規模與場景的展演基礎架構。",
     designConcept:
       "本專案「RE CLIP」的設計概念以「循環展演」為核心，將永續思維轉化為具體的空間構築語言，強調材料再生、模組重組與使用循環的設計邏輯。透過回收塑膠再製為展板，不僅回應環境議題，也讓每一塊材料本身成為傳遞永續價值的媒介，重新定義展覽從一次性消耗走向長期使用的可能性。整體系統以模組化為基礎，使展場能依需求自由組構、拆解與重組，展現高度彈性與開放性。\n\n在美學表現上，RE CLIP 採用低彩度、自然系的色彩策略，保留回收材料原有的顆粒紋理，形成類似石材的質感，呈現出樸實且具有溫度的視覺語彙。幾何方形單元與規律拼接所構成的結構語言，營造出秩序感與系統性的視覺印象，同時在重複與變化之間產生節奏感。模組堆疊所形成的牆面、曲面與空間界面，也使展場在理性結構中帶有流動與層次，達到機能與美感的平衡。整體設計以簡約但不單調的形式，傳達永續、穩定與未來感的品牌形象。",
     gallery: [
-      "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhcHAlMjB3aXJlZnJhbWUlMjBza2V0Y2glMjB1aXxlbnwxfHx8fDE3NzI5NTI0ODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "https://images.unsplash.com/photo-1733355718906-0ac60bbbc5ca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx1aSUyMHV4JTIwd2ViJTIwZGFzaGJvYXJkJTIwZ2xhc3Ntb3JwaGlzbXxlbnwxfHx8fDE3NzI5NTE4MTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "https://i.meee.com.tw/Zc9RJ0w.jpg",
+      "https://i.meee.com.tw/0fO6Vr3.png",
     ],
-    posterUrl:
-      "https://images.unsplash.com/photo-1712903911024-0503895511b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcmVzZW50YXRpb24lMjBib2FyZCUyMGV4aGliaXRpb24lMjBtb2NrdXB8ZW58MXx8fHwxNzcyOTUyNDg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+    posterUrl: [
+      "https://i.meee.com.tw/VsiJWEn.jpg",
+      "https://i.meee.com.tw/PEAFqKT.jpg",
+      "https://i.meee.com.tw/TvT25Sv.jpg",
+      "https://i.meee.com.tw/NXxIcQE.jpg",
+    ],
     challenge:
       "在這個專案中，最大的挑戰其實有三個。第一是材料的問題，因為我們使用的是回收塑膠，但它要真的拿來做展架，就一定要夠堅固、耐用，也要安全，所以一開始在材料強度跟厚度上花了不少時間測試。第二是模組化設計本身，雖然很有彈性，但如果設計不好，反而會變得很難組裝，所以怎麼讓它「好拼、好拆、又穩」，是一個很重要的關鍵。最後是在視覺上，傳統展架常常看起來很亂、沒有整體感，我們也在思考怎麼在模組限制下，還能做出有設計感的展場。",
     solution:
-      "針對這些問題，我們做了幾個關鍵���������調整。首先在材料上，透過結構設計去補強回收塑膠的強度，讓���在輕量的同時也能保持穩定。再來是結構部分，我們設計了磁吸卡扣加上幾何互鎖的方式，讓整個展架可以很直覺地拼接，甚至一個人就能完成組裝，大幅提升效率。在視覺上，則是保留回收材質本身的紋理，搭配一致的模組語言，讓整體看起來更乾淨、有系統，也更有品牌感。\n\n整體來說，我們的突破是在於把「環保」、「好用」跟「好看」這三件事情整合在一起，讓展架不只是工具，而是一個可以被重複使用、也能提升展覽品質的系統。",
-    tools: ["Sketchup for school", "Canva", "Illustrator"],
+      "針對這些問題，我們做了幾個關鍵���������調整。首先在材料上，透過結構設計去補強回收塑膠的強度，讓���在輕量的同時也能保持穩定。再來是結構部分，我們設計了磁吸卡扣加上幾何互鎖的方式，讓整個展架可以很直覺地拼接，甚至一個人就能完成組裝，大幅提升效率。在視覺上，則是保留回收材質本身的紋理，搭配一致��模組語言，讓整體看起來更乾淨、有系統，也更有品牌感。\n\n整體來說，我們的突破是在於把「環保」、「好用」跟「好看」這三件事情整合在一起，讓展架不只是工具，而是一個可以被重複使用、也能提升展覽品質的系統。",
+    tools: ["Sketchup for school", "Canva", "Illustrator", "ChatGPT", "Gemini"],
     process: [
       {
         phase: "競賽背景",
@@ -203,8 +205,7 @@ export const _portfolioData = [
     id: 4,
     title: "Design ABC Blocks\n框域平衡",
     brief: "幾何形狀的美學組合",
-    imgUrl:
-      "https://i.meee.com.tw/rx8b228.jpg",
+    imgUrl: "https://i.meee.com.tw/rx8b228.jpg",
     bannerUrl: "https://i.meee.com.tw/sSLYfeV.png",
     category: "3D 視覺藝術",
     date: "2024.12",
@@ -218,8 +219,7 @@ export const _portfolioData = [
       "https://i.meee.com.tw/tQpyT8b.jpg",
       "https://i.meee.com.tw/MKw3aBc.jpg",
     ],
-    posterUrl:
-      "https://i.meee.com.tw/FgfETWF.png",
+    posterUrl: "https://i.meee.com.tw/FgfETWF.png",
     challenge:
       "本專案的挑戰在於如何在 A、B、C 三個元素的組合中維持整體造型的平衡，同時讓 C 元素作為獨特元素清楚地成為視覺焦點。此外，在立體構成過程中，需要不斷調整元素之間的比例與空間關係，使整體結構既穩定又具有層次感。在模型製作階段，由於是第一次使用 ABS 板與補土 進行製作，也需要學習材料加工與表面修整的方式。",
     solution:
@@ -228,7 +228,8 @@ export const _portfolioData = [
     process: [
       {
         phase: "概念發想",
-        details: "理解題目需求，確立以 A、B、C 三個元素進行立體造型設計，並設定 C 元素為獨特元素。",
+        details:
+          "理解題目需求，確立以 A、B、C 三個元素進行立體造型設計，並設定 C 元素為獨特元素。",
       },
       {
         phase: "草圖發展",
@@ -237,13 +238,11 @@ export const _portfolioData = [
       },
       {
         phase: "造型確立",
-        details:
-          "經由比較與調整，確立最終的造型方向與三個元素之間的配置關係。",
+        details: "經由比較與調整，確立最終的造型方向與三個元素之間的配置關係。",
       },
       {
         phase: "模型製作",
-        details:
-          "使用 ABS 板進行切割與組裝，建立模型的基本結構。",
+        details: "使用 ABS 板進行切割與組裝，建立模型的基本結構。",
       },
       {
         phase: "渲染與製作展板",
@@ -251,22 +250,21 @@ export const _portfolioData = [
           "完成模型後，進行 3D 渲染圖製作與展板設計，整理設計過程與最終成果，作為作品展示與成果呈現。",
       },
     ],
-    reflection: "在這次立體造型設計專案中，我需要用 A、B、C 三個元素去發展整體造型，也一直在調整元素之間的比例和位置，看看怎樣的組合會比較好看。透過草圖和做保麗龍草模，我慢慢比較能理解立體造型在空間上的關係。\n\n在模型製作的時候，我第一次用 ABS 板和補土。一開始其實很不習慣補土，常常補得不平均，或是打磨完表面還是不夠平，所以需要一直補土、打磨、再修。剛開始做的時候其實有點沒耐心，但做到後面也慢慢知道要一步一步來，不然反而會花更多時間。\n\n另外這也是我第一次噴模型漆。一開始因為沒有什麼經驗，噴的時候沒有控制好距離和漆量，結果噴太多，表面直接「流鼻涕」，最後只好重新打磨噴一次。雖然當下有點崩潰，但也學到噴漆真的要薄薄的一層一層慢慢噴。\n\n這也是我第一次為了一個作品通宵做到天亮。當早上看到作品終於完成的時候，其實真的很開心，那種感覺很難形容，但也讓我覺得前面的辛苦都值得了。",
+    reflection:
+      "在這次立體造型設計專案中，我需要用 A、B、C 三個元素去發展整體造型，也一直在調整元素之間的比例和位置，看看怎樣的組合會比較好看。透過草圖和做保麗龍草模，我慢慢比較能理解立體造型在空間上的關係。\n\n在模型製作的時候，我第一次用 ABS 板和補土。一開始其實很不習慣補土，常常補得不平均，或是打磨完表面還是不夠平，所以需要一直補土、打磨、再修。剛開始做的時候其實有點沒耐心，但做到後面也慢慢知道要一步一步來，不然反而會花更多時間。\n\n另外這也是我第一次噴模型漆。一開始因為沒有什麼經驗，噴的時候沒有控制好距離和漆量，結果噴太多，表面直接「流鼻涕」，最後只好重新打磨噴一次。雖然當下有點崩潰，但也學到噴漆真的要薄薄的一層一層慢慢噴。\n\n這也是我第一次為了一個作品通宵做到天亮。當早上看到作品終於完成的時候，其實真的很開心，那種感覺很難形容，但也讓我覺得前面的辛苦都值得了。",
   },
   {
     id: 5,
     title: "沃土新生\n可分解外殼",
     brief: "創新創意與環保的結合",
-    imgUrl:
-      "https://i.meee.com.tw/s5DJLBh.png",
-    bannerUrl:
-      "https://i.meee.com.tw/Eow1rtw.png",
+    imgUrl: "https://i.meee.com.tw/s5DJLBh.png",
+    bannerUrl: "https://i.meee.com.tw/Eow1rtw.png",
     coverPosition: "60% 50%",
     category: "創新創業設計",
     date: "2025.05",
     team: {
       members: "林煜宸 / 楊蕙如 / 劉宇軒",
-      advisors: "游淑萍"
+      advisors: "游淑萍",
     },
     description:
       "「沃土新生」是一款可分解的植物外殼設計，旨在減少園藝產業中一次性塑膠花盆所造成的環境負擔。透過可自然分解的材料，使植物在移植時能連同容器一同回歸土壤，形成更友善環境的栽培方式。本專案從產品生命週期出發，探索設計與自然循環之間的可能性。",
@@ -274,7 +272,7 @@ export const _portfolioData = [
       "「沃土新生」的設計以自然循環為核心概念，將產品視為生態系統中的一部分，而非獨立存在的物件。設計語言上以自然、有機的形態為基礎，透過簡潔且柔和的輪廓，使外殼在視覺上更貼近土壤與植物的生長狀態，營造出與自然環境相融合的感受。\n\n在材料與結構上，產品採用可分解材質，使容器在植物成長與移植過程中能逐漸回歸土地，形成完整的生命循環。透過這樣的設計思維，容器不再只是暫時承載植物的工具，而是參與植物生命週期���一部分，展現出產品設計與自然共生的可能性。",
     gallery: [
       "https://i.meee.com.tw/enezLkL.jpg",
-      "https://i.meee.com.tw/ZtGI8OQ.jpg"
+      "https://i.meee.com.tw/ZtGI8OQ.jpg",
     ],
     challenge:
       "在這次專案的設計過程中，我們遇到的主要挑戰是如何在環保理念與實際使用需求之間取得平衡。可分解材料雖然能減少塑膠花盆所造成的環境負擔，但在植物培育與運輸過程中仍需具備一定的結構強度與穩定性。此外，本專案是與明志科技大學進行跨校、跨系合作，團隊成員來自不同背景，在討論與整合各自想法的過程中，也需花時間進行溝通與協調。",
@@ -288,23 +286,21 @@ export const _portfolioData = [
       },
       {
         phase: "結構與建模",
-        details:
-          "設計無膠水的折疊結構，既環保又能降低包裝成本。",
+        details: "設計無膠水的折疊結構，既環保又能降低包裝成本。",
       },
       {
         phase: "視覺排版",
-        details:
-          "經過多次打樣測試字體大小與閱讀舒適度，確認最終印刷稿件。",
+        details: "經過多次打樣測試字體大小與閱讀舒適度，確認最終印刷稿件。",
       },
     ],
-    reflection: "這個專案的起點，其實來自一個很日常的觀察。在設計思考課的過程中，我看到校園裡有很多被丟棄的黑膠花盆，讓我開始去想：這些東西用完之後到底去哪了？也因此發展出「可分解花盆外殼」的想法，希望產品在使用結束後，不是變成垃圾，而是可以回到土壤裡，成為自然循環的一部分。\n\n一開始我們團隊人很多，但大家想法都不太一樣，也有點各做各的。我在中間其實比較像是負責幫大家收斂方向的人，要在「有創意」跟「做得到」之間不斷取捨。後來隨著專案推進，有些成員慢慢退出，最後只剩三個人繼續做。雖然事情變多了，但反而讓我們的決策更快、方向更一致，也更專心把這個概念往下做。\n\n到了後期，我主要負責把整體內容整理起來，包含設計邏輯、產品設定到簡報視覺。從一堆很零散的想法，慢慢拼成一個完整的專案，其實壓力滿大的，但也讓我更清楚知道，設計不只是發想，還包含整理、溝通，以及把東西真正落地的能力。\n\n這次經驗對我來說很重要，這也是我第一次和跨領域的成員一起完成一個產品。大家各自發揮所長，也讓我學會怎麼在不同觀點中找到平衡。同時也讓我重新思考，設計不只是做出一個好看的東西，而是能不能真正回應問題，甚至有機會被實現。",
+    reflection:
+      "這個專案的起點，其實來自一個很日常的觀察。在設計思考課的過程中，我看到校園裡有很多被丟棄的黑膠花盆，讓我開始去想：這些東西用完之後到底去哪了？也因此發展出「可分解花盆外殼」的想法，希望產品在使用結束後，不是變成垃圾，而是可以回到土壤裡，成為自然循環的一部分。\n\n一開始我們團隊人很多，但大家想法都不太一樣，也有點各做各的。我在中間其實比較像是負責幫大家收斂方向的人，要在「有創意」跟「做得到」之間不斷取捨。後來隨著專案推進，有些成員慢慢退出，最後只剩三個人繼續做。雖然事情變多了，但反而讓我們的決策更快、方向更一致，也更專心把這個概念往下做。\n\n到了後期，我主要負責把整體內容整理起來，包含設計邏輯、產品設定到簡報視覺。從一堆很零散的想法，慢慢拼成一個完整的專案，其實壓力滿大的，但也讓我更清楚知道，設計不只是發想，還包含整理、溝通，以及把東西真正落地的能力。\n\n這次經驗對我來說很重要，這也是我第一次和跨領域的成員一起完成一個產品。大家各自發揮所長，也讓我學會怎麼在不同觀點中找到平衡。同時也讓我重新思考，設計不只是做出一個好看的東西，而是能不能真正回應問題，甚至有機會被實現。",
   },
   {
     id: 6,
     title: "Eject\n調味罐收納模組",
     brief: "廚房家具產品設計",
-    imgUrl:
-      "https://i.meee.com.tw/bq3qptl.png",
+    imgUrl: "https://i.meee.com.tw/bq3qptl.png",
     bannerUrl: "https://i.meee.com.tw/Aq7RuVG.png",
     coverPosition: "50% 15%",
     category: "廚房家具產品設計",
@@ -319,11 +315,11 @@ export const _portfolioData = [
     ],
     posterUrl: [
       "https://i.meee.com.tw/a43VCXu.jpg",
-      "https://i.meee.com.tw/rS1lz6r.jpg"
+      "https://i.meee.com.tw/rS1lz6r.jpg",
     ],
     team: {
       members: "個人獨立專案",
-      advisors: "林鎮山"
+      advisors: "林鎮山",
     },
     challenge:
       "這個專案最大的挑戰主要在兩個地方：一是彈跳機構的設計，二是瓶蓋與瓶身的螺紋建模。彈跳機構需要在按壓時能順利彈出，但又要保持穩定、不會卡住或歪斜，一開始做出的原型常常出現彈不順或收不回去的情況。另外，瓶蓋與瓶身的螺旋紋路也很難處理，因為使用的 3D 列印機精度有限，如果公差抓不好，瓶蓋不是轉��進去就是太鬆，很難做到剛好貼合。",
@@ -364,15 +360,14 @@ export const _portfolioData = [
     id: 7,
     title: "社會設計\n嘉義老戲院導覽小書",
     brief: "將設計融入地方創生與視覺傳達",
-    imgUrl:
-      "https://i.meee.com.tw/GxjUww6.png",
+    imgUrl: "https://i.meee.com.tw/GxjUww6.png",
     category: "社會設計 / 視覺藝術設計",
     date: "2024.12",
     bannerUrl: "https://i.meee.com.tw/RWNAe5x.png",
     description:
       "本專案以「嘉義市老戲院文化」為主題，透過資料蒐集、歷史整理與視覺設計，重新梳理嘉義市過去戲院文化的發展脈絡。戲院曾是城市中重要的娛樂與文化交流場所，承載不同世代的生活記憶與情感連結。然而隨著時代變遷與影視產業型態的改變，許多老戲院逐漸歇業或消失，相關的城市記憶也逐漸淡去。\n\n本設計以書籍作為主要媒介，透過老戲院地圖、戲院歷史介紹與時間軸整理，將散落於城市中的文化記憶重新拼湊，使讀者能更完整地了解嘉義戲院文化的發展與變遷。藉由設計的方式記錄地方歷史與文化資產，喚起大眾對城市記憶與文化保存的關注，並進一步思考老戲院空間在未來活化再利用上的可能性。",
     designConcept:
-      "本設計以「復古電影文化」作為主要視覺風格，運用拼貼式設計手法，結合老照片、舊���紙紋理、電影膠卷與戲院相關元素，呈現出具有歷史氛圍的視覺語言。透過不同圖像素材的拼貼與重組，象徵城市記憶的碎片被重新整理與連結，使整體畫面帶有懷���與故事性的感受。\n\n在色彩運用上，以泛黃紙張與暖色調作為基底，模擬舊海報與歷史文件的質感，強化年代感與時間的痕跡。版面構成則透過層次堆疊與不規則排列，營造出時空交錯與記憶堆疊的視覺效果，使讀者在閱讀時彷彿走入一段關於嘉義老戲院的時光旅程。",
+      "本設計以「復古電影文化」作為主要視覺風格，運用拼貼式設計手法，結合老照片、舊����紙紋理、電影膠卷與戲院相關元素，呈現出具有歷史氛圍的視覺語言。透過不同圖像素材的拼貼與重組，象徵城市記憶的碎片被重新整理與連結，使整體畫面帶有懷���與故事性的感受。\n\n在色彩運用上，以泛黃紙張與暖色調作為基底，模擬舊海報與歷史文件的質感，強化年代感與時間的痕跡。版面構成則透過層次堆疊與不規則排列，營造出時空交錯與記憶堆疊的視覺效果，使讀者在閱讀時彷彿走入一段關於嘉義老戲院的時光旅程。",
     gallery: [],
     posterUrl:
       "https://online.visual-paradigm.com/share/book/-compressed-1--2hzddn3r74",
@@ -418,8 +413,7 @@ export const _portfolioData = [
     id: 8,
     title: "電影放映會\n流麻溝十五號",
     brief: "用設計打造電影與歷史的結合",
-    imgUrl:
-      "https://i.meee.com.tw/0AToeLg.png",
+    imgUrl: "https://i.meee.com.tw/0AToeLg.png",
     bannerUrl: "https://i.meee.com.tw/QRWfDAz.png",
     coverPosition: "50% 10%",
     category: "平面文宣設計",
@@ -432,19 +426,20 @@ export const _portfolioData = [
       "https://i.meee.com.tw/9fg8Nj1.png",
       "https://i.meee.com.tw/gtWtgM2.png",
       "https://images.unsplash.com/photo-1611664778424-c8f83f5f932a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxmaWxtJTIwY2FtZXJhJTIwcmV0cm98ZW58MXx8fHwxNzczNzIxNDc3fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-      "https://images.unsplash.com/photo-1634771141792-12c6a8df9103?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb3ZpZSUyMHBvc3RlciUyMG1vY2t1cCUyMGRhcmt8ZW58MXx8fHwxNzczNzIxNDc3fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+      "https://images.unsplash.com/photo-1634771141792-12c6a8df9103?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb3ZpZSUyMHBvc3RlciUyMG1vY2t1cCUyMGRhcmt8ZW58MXx8fHwxNzczNzIxNDc3fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
     ],
     posterUrl: [
       "https://i.meee.com.tw/vy3E8fX.png",
       "https://i.meee.com.tw/aNqtttC.png",
       "https://i.meee.com.tw/DFoeDQH.png",
-      "https://i.meee.com.tw/NmTIAlV.png"
+      "https://i.meee.com.tw/NmTIAlV.png",
     ],
     challenge:
       "本專案最大的挑戰來自於活動本身涉及政治與歷史議題。在設計過程中，原本已完成的設計因學校對內容較為保守，無法提供用印與掛名，導致原有設計必須重新調整，甚至一度面臨無法繼續使用既有素材的狀況。\n\n這樣的突發狀況不僅影響設計方向，也讓整體專案進度受到影響，讓我深刻體會到設計並不只是畫面上的呈現，還會受到現實條件與不同立場的限制。",
     solution:
-      "面對這樣的情況，我改變原本的做法，轉而尋求陳文成博士紀念基金會的支持，由基金會提供認證與相關資訊，使活動在沒有學校用印的情況下，仍然具備公信力並能順利推動。\n\n透過這次經驗，我學到在面對限制時，需要快速調整策略，並透過不同單位之間的溝通與合作來解決問題，也讓我更加理解設計不只是創作，更是一種整合資源與解決問題的過程。",
-    pdfEmbed: "https://drive.google.com/file/d/1xV1J00ChX4xEKL08tQ9LmYFErhCwjd59/view?usp=sharing",
+      "面對這樣的情況，我改變原本的做法，轉而尋求陳文成博士紀念基金會的支持，由基金會提供認證與相關資訊，使活動在沒有學校用印的情況下，仍然具備公信力並能順利推動。\n\n透過這次經驗，我學到在面對限制��，需要快速調整策略，並透過不同單位之間的溝通與合作來解決問題，也讓我更加理解設計不只是創作，更是一種整合資源與解決問題的過程。",
+    pdfEmbed:
+      "https://drive.google.com/file/d/1xV1J00ChX4xEKL08tQ9LmYFErhCwjd59/view?usp=sharing",
     tools: ["Adobe Photoshop", "Adobe Illustrator", "PTC Creo"],
     process: [
       {
@@ -485,16 +480,16 @@ export const _portfolioData = [
     id: 9,
     title: "VerdiRail\n旋轉式陽台欄杆植栽模組",
     brief: "旋轉式陽台欄杆植栽模組",
-    pdfEmbed: "https://drive.google.com/file/d/1PBoXqol1TXW4JXKlDPzlGIKO_KLWI1Jv/view?usp=sharing",
-    imgUrl:
-      "https://i.meee.com.tw/DSBjZwk.jpg",
+    pdfEmbed:
+      "https://drive.google.com/file/d/1PBoXqol1TXW4JXKlDPzlGIKO_KLWI1Jv/view?usp=sharing",
+    imgUrl: "https://i.meee.com.tw/DSBjZwk.jpg",
     bannerUrl: "https://i.meee.com.tw/M7Tnb70.png",
     category: "SDGS議題探討設計",
     date: "2024.12",
     description:
       "本專案以SDGs永續發展目標為背景，從都市居住環境中的陽台綠化問題出發，探討傳統盆栽在空間使用、環境適應及整體視覺上的限制。根據觀察，台灣多數家庭都有種植植栽的習慣，但常見的擺放方式多為水平堆放，不僅佔用空間，也難以形成整體性的綠化效果，在強風或豪雨等情況下甚至容易傾倒，產生安全疑慮。\n\n因此，本設計提出「VerdiRail｜旋轉式立面綠化模組」，透過將植栽整合於陽台欄杆，並導入可內外翻轉的旋轉機構，讓使用者能在日常維護與外觀展示之間取得平衡，同時結合垂直懸���與模組化設計，將原本分散的盆栽轉化為具有系統性的立面綠化裝置。整體設計不僅提升空間利用效率與使用便利性，也嘗試將個人綠化行為延伸至建築立面，回應永續城市、健康生活與環境改善等SDGs相關議題。",
     designConcept:
-      "��設計以「立面綠化」與「動態轉換」為核心，將原本零散又佔空間的盆栽，轉變成可以整合在建築上的綠化系統。透過垂直排列與模組化設計，讓植栽不再只是擺在空間���的物件，而是直接成為建築立面的一部分，讓整體畫面更有秩序與一致性。\n\n在造型上，採用3/4球體的設計語言，搭配圓潤的曲面與���覆結構，讓整體看起來穩定又簡潔，同時也保留植物自然生長的���放感。整體介於「容器」與「建築構件」之間，弱化傳統盆栽的存在感，讓它更像是建築的一部分。\n\n在機構上，加入360度旋轉設計，讓植栽可以在內外之間切換，平常可以轉進來方便澆水與整理，遇到風雨或颱風時也可以往內收，提升保護性；需要展示時���可以轉向外側，形成完整的立面綠化效果。這樣的設計不只提升使用便利性，也增加了與空間之間的互動。\n\n整體來說，這個設計強調功能、結構與視覺之間的整合，透過簡單且模組化的方式，讓系統可以依不同陽台條件自由延伸，進一步形成具有節奏感與整體性的都市綠化介面。",
+      "��設計以「立面綠化」與「動態轉換」為核心，將原本零散又佔空間的盆栽，轉變成可以整合在建築上的綠化系統。透過垂直排列與模組化設計，讓植栽不再只是擺在空間���的物件，而是直接成為建築立面的一部分，讓整體畫面更有秩序與一致性。\n\n在造型上，採用3/4球體的設計語言，搭配圓潤的曲面與���覆結構，讓整體看起來穩定又簡潔，同時也保留植物自然生長的���放感。整體介於「容器」與「建築構件」之間，弱化傳統盆栽的存在感，讓它更像是建築的一部分。\n\n在機構上，加入360度旋轉設計，讓植栽可以在內外之間切換，平常可以轉進來方便澆水與整理，遇到風雨或颱風時也可以往內收，提升保護性；需要展示時���可以轉向外側，形成完整的立面��化效果。這樣的設計不只提升使用便利性，也增加了與空間之間的互動。\n\n整體來說，這個設計強調功能、結構與視覺之間的整合，透過簡單且模組化的方式，讓系統可以依不同陽台條件自由延伸，進一步形成具有節奏感與整體性的都市綠化介面。",
     gallery: [
       "https://i.meee.com.tw/HE8aZMn.png",
       "https://i.meee.com.tw/T9VegYo.png",
@@ -507,42 +502,48 @@ export const _portfolioData = [
     process: [
       {
         phase: "問題發現",
-        details: "從日常觀察中發現，多數陽台植栽以地面擺放為主，不僅佔用空間，也缺乏整體性，且在風雨環境下容易造成傾倒與清理困擾。",
+        details:
+          "從日常觀察中發現，多數陽台植栽以地面擺放為主，不僅佔用空間，也缺乏整體性，且在風雨環境下容易造成傾倒與清理困擾。",
       },
       {
         phase: "概念發展",
-        details: "以「垂直整合」為核心，將植栽結合陽台欄杆，並透過建模與造型設計，發展出3/4球體的形式，在包覆性與開放性之間取得平衡，同時強化整體外觀與建築立面的融合。",
+        details:
+          "以「垂直整合」為核心，將植栽結合陽台欄杆，並透過建模與造型設計，發展出3/4球體的形式，在包覆性與開放性之間取得平衡，同時強化整體外觀與建築立面的融合。",
       },
       {
         phase: "機構與系統設計",
-        details: "導入旋轉機構，使植栽可於內外之間切換，兼顧日常維護與外觀展示；並結���模��化設計，使系統可依不同陽台條件進行延伸與排列。",
+        details:
+          "導入旋轉機構，使植栽可於內外之間切換，兼顧日常維護與外觀展示；並結���模��化設計，使系統可依不同陽台條件進行延伸與排列。",
       },
       {
         phase: "整合與應用",
-        details: "整合結構安全與環境因素（防風雨、補光等），並將設計從單一產品提升為立面綠化系統，強化其在實際建築中的應用潛力。",
+        details:
+          "整合結構安全與環境因素（防風雨、補光等），並將設計從單一產品提升為立面綠化系統，強化其在實際建築中的應用潛力。",
       },
     ],
-    reflection: "在這次專案中，我慢慢發現設計不只是把東西做得好看，而是要真的去回應使用情境和實際問題。一開始我比較著重在盆栽的造型，但後來發現，比起外觀，更重要的是它在空間中的位置，以及怎麼和建築產生關係，這也讓我從「設計一個產品」轉變成「思考一個系統」。\n\n過程中我也意識到，設計如果要真的被使用，除了功能和外觀之外，使用習慣和推廣方式其實也很重要，像這個設計需要和陽台甚至建築整合，如果沒有和建商或設計端合作，一般使用者其實很難自己去改變原本的空間，這也讓我開始思考設計該如何真正被導入生活。另外，在設計過程中我也一直在功能和外觀之間做取捨，功能太多會讓造型變複雜，但只追求外觀又會影響使用性，這讓我學到設計其實是一個不斷調整的過程。\n\n比較可惜的是，這個專案目前還停在提案階段，還沒有真的被做出來或應用在實際環境中，不過也因為這樣，讓我更明確感受到設計從概念走到落地之間的距離，也開始思考未來可以怎麼讓這類型的設計更有機會被實現。",
+    reflection:
+      "在這次專案中，我慢慢發現設計不只是把東西做得好看，而是要真的去回應使用情境和實際問題。一開始我比較著重在盆栽的造型，但後來發現，比起外觀，更重要的是它在空間中的位置，以及怎麼和建築產生關係，這也讓我從「設計一個產品」轉變成「思考一個系統」。\n\n過程中我也意識到，設計如果要真的被使用，除了功能和外觀之外，使用習慣和推廣方式其實也很重要，像這個設計需要和陽台甚至建築整合，如果沒有和建商或設計端合作，一般使用者其實很難自己去改變原本的空間，這也讓我開始思考設計該如何真正被導入生活。另外，在設計過程中我也一直在功能和外觀之間做取捨，功能太多會讓造型變複雜，但只追求外觀又會影響使用性，這讓我學到設計其實是一個不斷調整的過程。\n\n比較可惜的是，這個專案目前還停在提案階段，還沒有真的被做出來或應用在實際環境中，不過也因為這樣，讓我更明確感受到設計從概念走到落地之間的距離，也開始思考未來可以怎麼讓這類型的設計更有機會被實現。",
   },
-];
+  ...internshipPortfolioZh,
+]
 
 export type ExperienceType = {
-  id: number;
-  year: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  image?: string;
-  certificate?: string;
-  certificates?: string[];
-  certificateText?: string;
-  link?: string;
-  extraLinks?: string[];
-  extraImages?: string[];
-  imageAspect?: string;
-  projectId?: number;
-  extraProjectIds?: number[];
-};
+  id: number
+  year: string
+  title: string
+  subtitle: string
+  description: string
+  image?: string
+  certificate?: string
+  certificates?: string[]
+  certificateText?: string
+  link?: string
+  extraLinks?: string[]
+  extraImages?: string[]
+  imageAspect?: string
+  projectId?: number
+  extraProjectIds?: number[]
+}
 
 export const _competitionData: ExperienceType[] = [
   {
@@ -550,16 +551,15 @@ export const _competitionData: ExperienceType[] = [
     year: "2025 年 12 月",
     title: "長庚大學工業設計學系第二十三屆期末總展",
     subtitle: "優勝 (兩項參展作品均得獎)",
-    description: "本次參與長庚大學工業設計學系期末總展，展出作品《Eject 調味罐收納模組》與《Channel 航向公平－視障開放水域游泳引導系統》，兩項作品皆獲評審高度肯定，最終雙雙榮獲優勝。\n\n《Eject 調味罐收納模組》以日常廚房收納為出發，重新思考調味罐的取用方式，透過直覺的「彈出」操作機制，提升使用便利性與整體空間的整潔與效率。\n\n《Channel 航向公平－視障開放水域游泳引導系統》則關注視障者於開放水域游泳時所面臨的方向辨識與安全問題，透過引導系統的設計，協助使用者建立穩定的航向感知，降低風險，並提升其參與水域活動的公平性與自主性。",
+    description:
+      "本次參與長庚大學工業設計學系期末總展，展出作品《Eject 調味罐收納模組》與《Channel 航向公平－視障開放水域游泳引導系統》，兩項作品皆獲評審高度肯定，最終雙雙榮獲優勝。\n\n《Eject 調味罐收納模組》以日常廚房收納為出發，重新思考調味罐的取用方式，透過直覺的「彈出」操作機制，提升使用便利性與整體空間的整潔與效率。\n\n《Channel 航向公平－視障開放水域游泳引導系統》則關注視障者於開放水域游泳時所面臨的方向辨識與安全問題，透過引導系統的設計，協助使用者建立穩定的航向感知，降低風險，並提升其參與水域活動的公平性與自主性。",
     image: "https://i.meee.com.tw/nOGAc0i.png",
-    extraImages: [
-      "https://i.meee.com.tw/aIHnQA1.jpg",
-    ],
+    extraImages: ["https://i.meee.com.tw/aIHnQA1.jpg"],
     projectId: 6,
     extraProjectIds: [2],
     certificates: [
       "https://i.meee.com.tw/ALkYcri.jpg",
-      "https://i.meee.com.tw/zkXQBL5.jpg"
+      "https://i.meee.com.tw/zkXQBL5.jpg",
     ],
   },
   {
@@ -567,24 +567,24 @@ export const _competitionData: ExperienceType[] = [
     year: "2025 年 10 月",
     title: "TSTA_2025運動科技創新設計競賽",
     subtitle: "金獎 / 創新科技獎 / 優選獎",
-    description: "此次 TSTA_2025 運動科技創新設計競賽，以提案作品《Channel 航向公平－視障開放水域���泳引導系統》參賽，榮獲「金獎」、「創新科技獎」及「優選獎」三項殊榮。\n\n本提案聚焦於視障者在開放水域活動中所面臨的方向辨識與安全問題，透過系統性的設計思考，提出一套具發展潛力的航向引導方案，作為未來產品化的設計基礎。\n\n在設計過程中，透過使用情境分析與需求轉譯，將「公平參與」的概念具體化為可被實踐的設計方向，展現從問題洞察到系統建構的整合能力。\n\n本次獲得多項獎項肯定，不僅驗證提案的創新性，也突顯其在未來產品化與實際應用上的可能性。",
+    description:
+      "此次 TSTA_2025 運動科技創新設計競賽，以提案作品《Channel 航向公平－視障開放水域���泳引導系統》參賽，榮獲「金獎」、「創新科技獎」及「優選獎」三項殊榮。\n\n本提案聚焦於視障者在開放水域活動中所面臨的方向辨識與安全問題，透過系統性的設計思考，提出一套具發展潛力的航向引導方案，作為未來產品化的設計基礎。\n\n在設計過程中，透過使用情境分析與需求轉譯，將「公平參與」的概念具體化為可被實踐的設計方向，展現從問題洞察到系統建構的整合能力。\n\n本次獲得多項獎項肯定，不僅驗證提案的創新性，也突顯其在未來產品化與實際應用上的可能性。",
     image: "https://i.meee.com.tw/TZ9xXJU.png",
     projectId: 2,
-    extraImages: [
-      "https://i.meee.com.tw/zs8Tdwz.jpg",
-    ],
+    extraImages: ["https://i.meee.com.tw/zs8Tdwz.jpg"],
     certificates: [
       "https://i.meee.com.tw/PUrdVEX.jpg",
       "https://i.meee.com.tw/FzFsL1u.jpg",
-      "https://i.meee.com.tw/VpBduZe.jpg"
-    ]
+      "https://i.meee.com.tw/VpBduZe.jpg",
+    ],
   },
   {
     id: 3,
     year: "2025 年 6 月",
     title: "長庚大學工業設計學系第二十二屆期末總展",
     subtitle: "優勝",
-    description: "於期末總展中展出作品《框域平衡 Frame Equilibrium》，��獲優勝。\n\n本作品以現實框架與自我狀態之間的關係為概念，透過球體與結構的互動，表現人在限制與追求之間尋找平衡的過程。\n\n在造型上運用幾何切割與立體交錯，結合比例與重心配置，營造穩定中帶有張力的視覺效果，展現基礎造型與空間構成能力。",
+    description:
+      "於期末總展中展出作品《框域平衡 Frame Equilibrium》，��獲優勝。\n\n本作品以現實框架與自我狀態之間的關係為概念，透過球體與結構的互動，表現人在限制與追求之間尋找平衡的過程。\n\n在造型上運用幾何切割與立體交錯，結合比例與重心配置，營造穩定中帶有張力的視覺效果，展現基礎造型與空間構成能力。",
     image: "https://i.meee.com.tw/kPo7sHV.png",
     projectId: 4,
     certificate: "https://i.meee.com.tw/EcU50IM.jpg",
@@ -594,7 +594,8 @@ export const _competitionData: ExperienceType[] = [
     year: "2025 年 5 月",
     title: "長庚大學【2025青年老闆】校際盃創新創業設計競賽",
     subtitle: "決賽-永續創新組 第三名",
-    description: "在既有基礎上，進一步導入產品技術與製造思維，整合材料應用、結構設計與生產可行性，並結合商業模式與行銷策略，發展為具落地潛力的創業提案，最終於決賽中獲得第三名。\n\n此階段強調「設計 × 技術 × 商業」的整合，從概念進一步邁向可實踐的產品系統。",
+    description:
+      "在既有基礎上，進一步導入產品技術與製造思維，整合材料應用、結構設計與生產可行性，並結合商業模式與行銷策略，發展為具落地潛力的創業提案，最終於決賽中獲得第三名。\n\n此階段強調「設計 × 技術 × 商業」的整合，從概念進一步邁向可實踐的產品系統。",
     image: "https://i.meee.com.tw/cOVvkSJ.png",
     projectId: 5,
     certificate: "https://i.meee.com.tw/jLJf7ta.jpg",
@@ -604,7 +605,8 @@ export const _competitionData: ExperienceType[] = [
     year: "2025 年 4 月",
     title: "大專院校跨校創新創業競賽「GoGreen2025」",
     subtitle: "決賽 第四名",
-    description: "延續同一設計概念，進一步導入成本結構、目標族群與市場定位，發展為具初步商業模式的創新提案，並成功晉級決賽獲得第四名。\n\n此階段從概念設計轉向可行性評估，開始驗證產品在市場與商業上的成立條件。",
+    description:
+      "延續同一設計概念，進一步導入成本結構、目標族群與市場定位，發展為具初步商業模式的創新提案，並成功晉級決賽獲得第四名。\n\n此階段從概念設計轉向可行性評估，開始驗證產品在市場與商業上的成立條件。",
     image: "https://i.meee.com.tw/cOVvkSJ.png",
     projectId: 5,
     certificate: "https://i.meee.com.tw/7mMe41u.jpg",
@@ -614,7 +616,8 @@ export const _competitionData: ExperienceType[] = [
     year: "2025 年 3 月",
     title: "明志大學跨校設計思考跨領域設計競賽",
     subtitle: "決賽組 佳作",
-    description: "以「可被分解的植栽容器與循環系統設計」為核心，提出初步概念提案，運用設計思考方法回應跨領域問題，於決賽中獲得佳作肯定。\n\n本階段著重於問題洞察與概念建立，聚焦材料想像與永續應用的可能性，作為後續設計發展的起點。",
+    description:
+      "以「可被分解的植栽容器與循環系統設計」為核心，提出初步概念提案，運用設計思考方法回應跨領域問題，於決賽中獲得佳作肯定。\n\n本階段著重於問題洞察與概念建立，聚焦材料想像與永續應用的可能性，作為後續設計發展的起點。",
     image: "https://i.meee.com.tw/EVNc1Ql.jpg",
     certificate: "https://i.meee.com.tw/j7jgRCx.jpg",
   },
@@ -623,12 +626,13 @@ export const _competitionData: ExperienceType[] = [
     year: "2022 年 11 月",
     title: "協同中學運動會平面海報設計競賽",
     subtitle: "佳作",
-    description: "於運動會海報設計競賽中，以作品《CMSH 運動大會》進行視覺設計創作，將體育項目元素融入「CMSH」字樣之中，透過字體與圖像的結合，強化主題辨識與畫面趣味性，最終獲得佳作肯定。\n\n在設計過程中，著重色彩配置、構圖安排與視覺節奏的建立，並透過動態姿態與場景安排，呈現運動的活力與競賽氛圍，展現平面設計基礎能力與創作潛力。",
+    description:
+      "於運動會海報設計競賽中，以作品《CMSH 運動大會》進行視覺設計創作，將體育項目元素融入「CMSH」字樣之中，透過字體與圖像的結合，強化主題辨識與畫面趣味性，最終獲得佳作肯定。\n\n在設計過程中，著重色彩配置、構圖安排與視覺節奏的建立，並透過動態姿態與場景安排，呈現運動的活力與競賽氛圍，展現平面設計基礎能力與創作潛力。",
     image: "https://i.meee.com.tw/d9TjyTu.png",
     imageAspect: "aspect-[210/297]",
     certificate: "https://i.meee.com.tw/m92cDab.png",
   },
-];
+]
 
 export const _projectData: ExperienceType[] = [
   {
@@ -636,11 +640,10 @@ export const _projectData: ExperienceType[] = [
     year: "2025 年 6 月 ~ 現今",
     title: "長庚大學圖書館視聽中心",
     subtitle: "多媒體與視覺設計工讀生",
-    description: "負責圖書館宣傳海報設計、網站頁面製作與內容更新，以及標示與標籤系統之視��規劃。\n\n同時參與多媒體內容製作（如 360 度環景導覽），協助優化資訊呈現方式與使用者體驗，提升館內數位內容的整體一致性與可讀性。",
+    description:
+      "負責圖書館宣傳海報設計、網站頁面製作與內容更新，以及標示與標籤系統之視��規劃。\n\n同時參與多媒體內容製作（如 360 度環景導覽），協助優化資訊呈現方式與使用者體驗，提升館內數位內容的整體一致性與可讀性。",
     image: "https://i.meee.com.tw/JiRbZDV.jpg",
-    extraImages: [
-      "https://i.meee.com.tw/XmUQ4Yy.jpg"
-    ],
+    extraImages: ["https://i.meee.com.tw/XmUQ4Yy.jpg"],
     link: "/more-works#m1",
   },
   {
@@ -648,12 +651,13 @@ export const _projectData: ExperienceType[] = [
     year: "2022 年 1 月",
     title: "《流麻溝十五號》歷史與電影放映會",
     subtitle: "活動統籌與視覺設計",
-    description: "本專案為協同中學與財團法人陳文成博士紀念基金會共同舉辦之電影放映活動宣傳設計。活動以電影《流麻溝十五號》為核心，透過影像與歷史的結合，引導學生與觀眾重新思考臺灣過去的歷史記憶與社會議題。\n\n在本次活動中，我負責整體視覺宣傳設計，包含主視覺海報、活動資訊圖、講者介紹圖卡以及相關宣傳物。設計上以歷史氛圍為主要視覺方向，透過低飽和色調與具有情緒張力的畫面，營造出沉靜且具有歷史���的視覺風格，使觀者在接觸宣傳資訊時，也能感受到電影所傳達的時代背景與議題意涵。\n\n透過一系列視覺設計，讓活動資訊能清楚傳達，同時提升活動的整體辨識度與吸引力，使更多學生與觀眾願意參與此次電影放映與映後座談活動。",
+    description:
+      "本專案為協同中學與財團法人陳文成博士紀念基金會共同舉辦之電影放映活動宣傳設計。活動以電影《流麻溝十五號》為核心，透過影像與歷史的結合，引導學生與觀眾重新思考臺灣過去的歷史記憶與社會議題。\n\n在本次活動中，我負責整體視覺宣傳設計，包含主視覺海報、活動資訊圖、講者介紹圖卡以及相關宣傳物。設計上以歷史氛圍為主要視覺方向，透過低飽和色調與具有情緒張力的畫面，營造出沉靜且具有歷史���的視覺風格，使觀者在接觸宣傳資訊時，也能感受到電影所傳達的時代背景與議題意涵。\n\n透過一系列視覺設計，讓活動資訊能清楚傳達，同時提升活動的整體辨識度與吸引力，使更多學生與觀眾願意參與此次電影放映與映後座談活動。",
     image: "https://i.meee.com.tw/9WFNTFV.png",
     projectId: 8,
     extraImages: [
       "https://i.meee.com.tw/M5dZwyZ.png",
-      "https://i.meee.com.tw/NfV51jP.png"
+      "https://i.meee.com.tw/NfV51jP.png",
     ],
     link: "https://drive.google.com/file/d/1xV1J00ChX4xEKL08tQ9LmYFErhCwjd59/view?usp=sharing",
     certificate: "https://i.meee.com.tw/PDtRyHc.jpg",
@@ -664,12 +668,13 @@ export const _projectData: ExperienceType[] = [
     year: "2024 年 4 月",
     title: "協同中學畢業紀念冊編排",
     subtitle: "設計委員",
-    description: "在這「疫」年，我們的認識與相處，從電腦螢幕開始。無論是課程形式的轉變，或是以線上的方式進行，每個這樣的特殊時期的經歷，都逐漸成為我們生命中難忘的一部分。在未來回顧時，也將更加深刻地感受到我們共同經歷的歷史痕跡。\n\n方格子的視窗，模仿疫情下在 Google Classroom 上上課的我們。我們相信，在未來回憶時，能夠與他人分享：「對，這就是那時候的上課方式。」\n\n在班級生活中，排球比賽與各項競賽是我們共同的��要記憶。在球場上，我們彼此合作、互相鼓勵，為了每一球全力以赴。或許我們並不是最突出的那一隊，但在彼此的陪伴與努力下，我們從不缺席。\n\n排球也是我們班最具代表性的活動之一。無論男女，大家都投入其中。這份共同的參與與熱情，將成為未來珍貴的回憶，承載著屬於我們的青春與熱血。",
+    description:
+      "在這「疫」年，我們的認識與相處，從電腦螢幕開始。無論是課程形式的轉變，或是以線上的方式進行，每個這樣的特殊時期的經歷，都逐漸成為我們生命中難忘的一部分。在未來回顧時，也將更加深刻地感受到我們共同經歷的歷史痕跡。\n\n方格子的視窗，模仿疫情下在 Google Classroom 上上課的我們。我們相信，在未來回憶時，能夠與他人分享：「對，這就是那時候的上課方式。」\n\n在班級生活中，排球比賽與各項競賽是我們共同的��要記憶。在球場上，我們彼此合作、互相鼓勵，為了每一球全力以赴。或許我們並不是最突出的那一隊，但在彼此的陪伴與努力下，我們從不缺席。\n\n排球也是我們班最具代表性的活動之一。無論男女，大家都投入其中。這份共同的參與與熱情，將成為未來珍貴的回憶，承載著屬於我們的青春與熱血。",
     image: "https://i.meee.com.tw/dNU2jpw.png",
     extraImages: [
       "https://i.meee.com.tw/KrUlCXv.png",
       "https://i.meee.com.tw/yLcPl1t.png",
-      "https://i.meee.com.tw/vEKzPK8.png"
+      "https://i.meee.com.tw/vEKzPK8.png",
     ],
     link: "https://drive.google.com/file/d/19dZfcURaNQtXtIvezqWdKadKmJTHO858/view?usp=sharing",
   },
@@ -678,7 +683,8 @@ export const _projectData: ExperienceType[] = [
     year: "2023 年 1 月",
     title: "協同中學學測祝福大型布條",
     subtitle: "設計及統籌委員",
-    description: "本專案以學測祝福活動為主題，延續校園傳統並嘗試以創新的方式呈現祝福形式。透過巨型直式海報的設計，使祝福能在校園中長時間展示，成為具視覺焦點的公共裝置。\n\n設計結合插畫與動態構圖，傳達對高三學生的鼓勵與支持。在製作過程中，從企劃、設計到輸出與安裝，完整經歷實務流程，並透過與廠商溝通與問題解決，確保作品品質。\n\n最終海報成功展出，不僅提升活動參與感，也成為延續校園文化的重要象徵。",
+    description:
+      "本專案以學測祝福活動為主題，延續校園傳統並嘗試以創新的方式呈現祝福形式。透過巨型直式海報的設計，使祝福能在校園中長時間展示，成為具視覺焦點的公共裝置。\n\n設計結合插畫與動態構圖，傳達對高三學生的鼓勵與支持。在製作過程中，從企劃、設計到輸出與安裝，完整經歷實務流程，並透過與廠商溝通與問題解決，確保作品品質。\n\n最終海報成功展出，不僅提升活動參與感，也成為延續校園文化的重要象徵。",
     image: "https://i.meee.com.tw/YJEbUyI.png",
     link: "https://drive.google.com/file/d/1LVQqK--jXdHArm9dmA5Zp73mHf-Nxgyq/view?usp=sharing",
     imageAspect: "aspect-[1/2] md:aspect-[1/2]",
@@ -688,15 +694,16 @@ export const _projectData: ExperienceType[] = [
     year: "2023 年 3 月",
     title: "台灣師範大學設計營創意風格海報",
     subtitle: "視覺創意與版面編排",
-    description: "本專案為參與台灣師範大學設計營期間完成之招牌設計，題目要求結合「美式漢堡」與「日式漫畫」兩種風格，打造具高辨識度的品牌視覺。\n\n我們以日式漫畫為主要視覺語言，將漢堡食材拆解後「層層堆疊」，透過誇張的構圖與分鏡安排，創造強烈的動態感與視覺張力。同時，運用漫畫常見的網點、集中線與狀聲詞，並以黑白為主體搭配紅色點綴，不僅強化視覺節奏，更呼應招牌在街道環境的吸睛需求。\n\n此設計成功透過跨文化的視覺融合，展現漢堡豐富層次的同時，也建立出充滿個性的品牌形象。",
+    description:
+      "本專案為參與台灣師範大學設計營期間完成之招牌設計，題目要求結合「美式漢堡」與「日式漫畫」兩種風格，打造具高辨識度的品牌視覺。\n\n我們以日式漫畫為主要視覺語言，將漢堡食材拆解後「層層堆疊」，透過誇張的構圖與分鏡安排，創造強烈的動態感與視覺張力。同時，運用漫畫常見的網點、集中線與狀聲詞，並以黑白為主體搭配紅色點綴，不僅強化視覺節奏，更呼應招牌在街道環境的吸睛需求。\n\n此設計成功透過跨文化的視覺融合，展現漢堡豐富層次的同時，也建立出充滿個性的品牌形象。",
     image: "https://i.meee.com.tw/Cdr7NtE.png",
     imageAspect: "aspect-[3/4]",
     certificate: "https://i.meee.com.tw/HJvzEVs.png",
     certificateText: "查看證照",
   },
-];
+]
 
-import { fixObject } from "./fixEncoding";
-export const portfolioData = fixObject(_portfolioData);
-export const competitionData = fixObject(_competitionData);
-export const projectData = fixObject(_projectData);
+import { fixObject } from "./fixEncoding"
+export const portfolioData = fixObject(_portfolioData)
+export const competitionData = fixObject(_competitionData)
+export const projectData = fixObject(_projectData)

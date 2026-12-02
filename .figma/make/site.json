@@ -1,0 +1,11 @@
+{
+  "title": "個人履歷網站",
+  "description": "Showcase your design skills with a professional portfolio website featuring a minimalist layout, responsive design, and easy navigation for recruiters.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
