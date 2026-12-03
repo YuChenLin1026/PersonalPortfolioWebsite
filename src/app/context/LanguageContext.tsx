@@ -136,9 +136,9 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
       "contact.title": "聯絡方式",
       "contact.desc":
         "如果您對我的作品感興趣，或有任何合作機會，歡迎隨時與我聯繫！",
-      "contact.heading": "期待您的邀請",
+      "contact.heading": "保持聯絡",
       "contact.subheading":
-        "如果您目前正在尋找實習生，歡迎與我聯絡。我很期待能有機會參與實際的專案，與團隊一起合作，並從業界前輩身上學習更多設計相關的知識與經驗。",
+        "如果您對我的作品有興趣，或有合作的想法，歡迎留言或來信與我聯絡。",
       "contact.email": "電子郵件",
       "contact.social": "社群媒體",
       "contact.form_title": "傳送訊息",
@@ -275,9 +275,9 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
       "contact.title": "Contact",
       "contact.desc":
         "If you are interested in my work or have any collaboration opportunities, feel free to contact me!",
-      "contact.heading": "Looking Forward to Your Invitation",
+      "contact.heading": "Let's Keep in Touch",
       "contact.subheading":
-        "If you are currently looking for an intern, please feel free to contact me. I am looking forward to the opportunity to participate in actual projects, collaborate with the team, and learn more design-related knowledge and experience from industry seniors.",
+        "If you're interested in my work or have a project in mind, feel free to leave a message or email me.",
       "contact.email": "Email",
       "contact.social": "Social Media",
       "contact.form_title": "Send a Message",
