@@ -15,6 +15,18 @@ import { ImageWithFallback } from "../components/figma/ImageWithFallback"
 import { LazyImage } from "../components/LazyImage"
 import { LazyIframe } from "../components/LazyIframe"
 import { useLanguage } from "../context/LanguageContext"
+import { DesktopSiteFrame, IPhoneFrame } from "../components/DeviceFrames"
+
+// Videos are not repeated in the attachment list: the product site already plays them.
+const isVideoFile = (url: string) => /\.(mp4|mov|webm)(\?|#|$)/i.test(url)
+
+// How an attachment link is shown: a mobile app in an iPhone frame, a website
+// at desktop size, or a document (PDF / Drive preview) as before.
+function embedKind(url: string): "phone" | "site" | "doc" {
+  if (/drive\.google\.com|\.pdf(\?|#|$)|visual-paradigm\.com/i.test(url)) return "doc"
+  if (/-app\/?(\?|#|$)/i.test(url)) return "phone"
+  return "site"
+}
 
 export function ProjectDetail() {
   const { id } = useParams()
@@ -443,17 +455,25 @@ export function ProjectDetail() {
                 {t("project.poster")}
               </h2>
               <div>
-                {(project as any).pdfUrls?.map((pdf: any) => (
+                {(project as any).pdfUrls
+                  ?.filter((pdf: any) => !isVideoFile(pdf.url))
+                  .map((pdf: any) => (
                   <div key={pdf.url} className="mb-8">
                     <p className="text-gray-400 text-sm mb-3">{pdf.title}</p>
-                    <div className="w-full aspect-[4/3] md:aspect-[3/4] max-h-[800px] rounded-2xl overflow-hidden border border-white/5 bg-[#1a1a1a]">
-                      <LazyIframe
-                        src={pdf.url}
-                        className="w-full h-full border-0"
-                        allow="autoplay"
-                        title={pdf.title}
-                      />
-                    </div>
+                    {embedKind(pdf.url) === "phone" ? (
+                      <IPhoneFrame src={pdf.url} title={pdf.title} />
+                    ) : embedKind(pdf.url) === "site" ? (
+                      <DesktopSiteFrame src={pdf.url} title={pdf.title} />
+                    ) : (
+                      <div className="w-full aspect-[4/3] md:aspect-[3/4] max-h-[800px] rounded-2xl overflow-hidden border border-white/5 bg-[#1a1a1a]">
+                        <LazyIframe
+                          src={pdf.url}
+                          className="w-full h-full border-0"
+                          allow="autoplay"
+                          title={pdf.title}
+                        />
+                      </div>
+                    )}
                   </div>
                 ))}
                 {Array.isArray((project as any).posterUrl) ? (
